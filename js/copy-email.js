@@ -1,8 +1,5 @@
 // @ts-check
-import { t } from './i18n.js';
 import { showToast } from './toast.js';
-
-const FEEDBACK_MS = 2000;
 
 /**
  * Clipboard API with a textarea fallback for insecure contexts.
@@ -26,13 +23,11 @@ async function copyText(text) {
 export function initCopyEmail() {
   document.querySelectorAll('.btn-copy-email').forEach(btn => {
     if (!(btn instanceof HTMLElement) || !btn.dataset.email) return;
-    const { email } = btn.dataset;
+    const { email, copied = '' } = btn.dataset;
 
     btn.addEventListener('click', async () => {
       await copyText(email);
-      showToast(`${t('Email copied')}: ${email}`);
-      btn.classList.add('copied');
-      setTimeout(() => btn.classList.remove('copied'), FEEDBACK_MS);
+      showToast(`${copied}: ${email}`);
     });
   });
 }

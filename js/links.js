@@ -1,6 +1,6 @@
 // @ts-check
 import { initCopyEmail } from './copy-email.js';
-import { initI18n } from './i18n.js';
+import { initLanguage } from './language.js';
 
-initI18n();
+initLanguage();
 initCopyEmail();
