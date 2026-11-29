@@ -2,12 +2,14 @@
   "name": "benjaminespina-portfolio",
   "private": true,
   "type": "module",
-  "description": "Static portfolio. No bundler: `check` type-checks the JS modules, `validate` audits local links and assets.",
+  "description": "Static portfolio. `pages` renders src/ into /es and /en; `verify` type-checks, audits and tests.",
   "scripts": {
+    "pages": "node scripts/build.mjs",
     "check": "tsc -p jsconfig.json",
     "validate": "node scripts/validate.mjs",
-    "verify": "npm run check && npm run validate",
-    "serve": "npx --yes serve -l 4173 ."
+    "test": "node --test tests/*.test.mjs",
+    "verify": "npm run check && npm run validate && npm test",
+    "serve": "node scripts/serve.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.0"
