@@ -1,48 +1,23 @@
 # Portfolio report
 
-Last update: 2026-10-23. Static site (HTML, CSS, ES-module JS), no bundler, no runtime dependencies.
+Last update: 2026-11-29.
 
-## Positioning
-Full Stack Software Developer for two audiences: businesses that need software built, and recruiters. The page is organised so both can scan it quickly: what I build (Work, Services) first, proof of experience (Experience, About) next, one place to get in touch (Contact).
+## Design
+Light, near-neutral palette; the screenshots bring the colour. Source Serif 4 for headings, Inter for text. Type-only hero, one large image per project, photo in About. One soft fade, disabled under `prefers-reduced-motion`.
 
-## Structure (`index.html`)
-1. **Hero:** headline, one-sentence value proposition, two calls to action.
-2. **Work:** Rincones, Dollar Tracker, dividimos? and Playa y Sol, each told as *problem → what I built → what makes it interesting*. NutriPlan appears as a one-line mention.
-3. **Services:** four things I can build, each pointing to a real project as proof.
-4. **Experience and education.**
-5. **About / How I work:** background in functional analysis, three working principles (including practical use of AI).
-6. **Contact:** one card for project inquiries, one for recruiters (CV picker, LinkedIn, GitHub). The email appears once.
+## Copy rules
+Short sentences. First person only in About and experience. No long dashes. "Benjamin" without accent. "200ok.dev" is plain text, never a link. No invented figures. `npm run validate` checks the last three.
 
-`/links` is a separate one-screen profile page (portfolio, CV, projects, social).
+## Screenshots still needed
+Use made-up data only: no real clients, internal prices or credentials. Size 1200 x 630 (or larger with the same ratio), exported as WebP at 1200 and 600 px wide.
 
-## Design system (`styles.css`)
-- Typography: Source Serif 4 for headings, Inter for text, JetBrains Mono for small labels. All self-hosted (`assets/fonts`, latin subset, preloaded).
-- Palette: near-black `#090b10`, neutral greys, a single soft blue accent. Solid light primary button, outlined secondary.
-- Motion: staggered entrance on the hero, one-time reveal on scroll, small hover transitions. Everything is disabled under `prefers-reduced-motion`.
-- Responsive from 320 px; no horizontal overflow at 375 / 768 / 1100 / 1280.
+1. **Playa y Sol:** a quote on desktop, with a made-up client and made-up prices. Files `assets/playaysol-1200.webp` and `assets/playaysol-600.webp`.
+2. **Rincones:** "My cellar" with made-up bottles (or a bottle entry filled from a label). Replace `assets/rincones-1200.webp` and `assets/rincones-600.webp`.
 
-## Code
-- `js/` modules (nav, reveal, copy-email, toast, resume-menu, i18n), typed with JSDoc and checked by `tsc` in strict mode.
-- EN/ES switch: `js/i18n.js` with translations in `js/i18n/es.js`, keyed by the English text. `npm run validate` fails if a translation no longer matches the page.
-- `assets/brand/` holds the 200ok.dev logo set; BE favicon and PWA icons are in `assets/`; `assets/banner.png` is the 1200×630 social image.
-
-## Commands
-- `npm install` then `npm run verify` = strict type-check + audit of local links, assets and unused translations.
-- `npm run serve` serves the site on http://localhost:4173.
-
-## Lighthouse (local)
-| | `/` mobile | `/` desktop | `/links` mobile |
-|---|---|---|---|
-| Performance | 97 | 100 | 99 |
-| Accessibility | 100 | 100 | 100 |
-| Best practices | 96 | 96 | 100 |
-| SEO | 100 | 100 | 100 |
-
-Best practices on `/` loses points only because `/_vercel/insights/script.js` 404s locally; it exists on Vercel.
+For Playa y Sol, also set `image: 'playaysol'` in `PROJECTS`, add `alt` under `projects.playaysol` in both languages and run `npm run pages`. For Rincones, update its two `alt` texts.
 
 ## Pending
-1. NutriPlan: demo and repository links once public; a screenshot to promote it to a full case.
-2. Rincones: repository link if it becomes public.
-3. Update the CV titles to match the new positioning.
-4. Spanish version as separate URLs (the switch is client-side, so search engines index English).
-5. Custom analytics events (CV downloads, project clicks).
+1. Résumés: only the PDFs are in the repository. They still show "Benjamín" and the Claude Code sentence.
+2. `assets/Resume_*.pdf`: old, unlinked, still public.
+3. Check the redirects on a Vercel preview.
+4. NutriPlan: demo and repository links once public.
