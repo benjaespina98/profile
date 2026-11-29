@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/", "has": [{ "type": "query", "key": "lang", "value": "es" }], "destination": "/es", "permanent": false },
+    { "source": "/", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en", "permanent": false },
+    { "source": "/", "has": [{ "type": "cookie", "key": "lang", "value": "es" }], "destination": "/es", "permanent": false },
+    { "source": "/", "has": [{ "type": "cookie", "key": "lang", "value": "en" }], "destination": "/en", "permanent": false },
+    { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": "^es.*" }], "destination": "/es", "permanent": false },
+    { "source": "/", "destination": "/en", "permanent": false },
+
+    { "source": "/links", "has": [{ "type": "query", "key": "lang", "value": "es" }], "destination": "/es/links", "permanent": false },
+    { "source": "/links", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en/links", "permanent": false },
+    { "source": "/links", "has": [{ "type": "cookie", "key": "lang", "value": "es" }], "destination": "/es/links", "permanent": false },
+    { "source": "/links", "has": [{ "type": "cookie", "key": "lang", "value": "en" }], "destination": "/en/links", "permanent": false },
+    { "source": "/links", "has": [{ "type": "header", "key": "accept-language", "value": "^es.*" }], "destination": "/es/links", "permanent": false },
+    { "source": "/links", "destination": "/en/links", "permanent": false },
+
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/links/index.html", "destination": "/links", "permanent": true }
+  ]
+}
