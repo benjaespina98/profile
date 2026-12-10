@@ -7,7 +7,7 @@ import { homePage, linksPage, sitemap } from '../src/templates.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Bump when the content changes; a fixed date keeps the build reproducible.
-const LAST_MODIFIED = '2026-11-29';
+const LAST_MODIFIED = '2026-12-10';
 
 /** @returns {Record<string, string>} relative path to file content */
 export function outputs() {

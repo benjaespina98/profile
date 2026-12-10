@@ -1,5 +1,5 @@
 // HTML templates. Pure functions of (language) so the output is reproducible and committed.
-import { CV, EMAIL, LANGS, NAME, PROJECTS, SITE, SOCIAL, TECH, TEXT } from './content.mjs';
+import { CV, EMAIL, LANGS, NAME, PROJECTS, ROLE, SITE, SOCIAL, TECH, TEXT } from './content.mjs';
 
 const OG_VERSION = 1;
 
@@ -61,8 +61,7 @@ ${LANGS.map(l => `  <link rel="alternate" hreflang="${l}" href="${SITE + path(l,
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin-wght-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin />${preload}
   <link rel="stylesheet" href="/styles.css" />
-  <!-- Reveal and the collapsible menu are opt-in, so everything stays visible without JS -->
-  <script>document.documentElement.classList.add('js');</script>${structuredData}
+  ${structuredData}
 </head>`;
 }
 
@@ -77,8 +76,7 @@ function structuredData(lang) {
         '@id': `${SITE}/#person`,
         name: NAME,
         url: `${SITE}/`,
-        image: `${SITE}/assets/Profile.jpg`,
-        jobTitle: t.jobTitle,
+        jobTitle: ROLE,
         email: `mailto:${EMAIL}`,
         description: t.description,
         address: { '@type': 'PostalAddress', addressCountry: 'AR' },
@@ -93,42 +91,46 @@ function structuredData(lang) {
 
 const languageLink = (lang, page) => {
   const to = other(lang);
-  return `<a class="lang-link" href="${path(to, page)}" hreflang="${to}" lang="${to}" data-set-lang="${to}">${TEXT[lang].otherLanguage}</a>`;
+  return `<a class="lang-link" href="${path(to, page)}" hreflang="${to}" lang="${to}" data-set-lang="${to}">${to.toUpperCase()}</a>`;
 };
 
 const analytics = `  <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>`;
 
-function media(project, lang, index) {
-  if (!project.image) return '<div class="media media--empty" aria-hidden="true"></div>';
-  const img = `<img src="/assets/${project.image}-1200.webp"
-            srcset="/assets/${project.image}-600.webp 600w, /assets/${project.image}-1200.webp 1200w"
-            sizes="(min-width: 1200px) 1104px, 90vw" width="1200" height="630"
-            alt="${esc(TEXT[lang].projects[project.id].alt)}"${index > 1 ? ' loading="lazy"' : ''} decoding="async" />`;
-  return `<div class="media">
-          ${img}
+function shots(project, lang, first) {
+  const t = TEXT[lang];
+  const lazy = first ? '' : ' loading="lazy"';
+  return `        <div class="shots">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/assets/${project.id}-1280.webp"
+              srcset="/assets/${project.id}-600.webp 600w, /assets/${project.id}-1280.webp 1280w"
+              sizes="(min-width: 1080px) 560px, 90vw" width="1280" height="800"
+              alt="${esc(`${project.name} ${t.work.desktop}`)}"${lazy} decoding="async" />
+          </div>
+          <div class="phone">
+            <img src="/assets/${project.id}-phone.webp" width="390" height="844" alt="${esc(`${project.name} ${t.work.phone}`)}"${lazy} decoding="async" />
+          </div>
         </div>`;
 }
 
 function projectArticle(project, lang, index) {
   const t = TEXT[lang];
   const p = t.projects[project.id];
-  const links = [
-    project.url && ext(project.url, `${t.work.open} ${esc(project.name)}`),
-    project.code && ext(project.code, t.work.code, ` aria-label="${esc(`${t.work.code}: ${project.name}`)}"`),
-  ].filter(Boolean);
-  return `      <article class="project fade-in" id="${project.id}" aria-labelledby="${project.id}-title">
-        ${media(project, lang, index)}
-        <header class="project-head">
+  const link = (href, text) => ext(href, text, ` aria-label="${esc(`${text}: ${project.name}`)}"`);
+  const links = [project.url && link(project.url, t.work.open), project.code && link(project.code, t.work.code)].filter(Boolean);
+  return `      <article class="room" id="${project.id}" aria-labelledby="${project.id}-title">
+        <div class="container room-inner">
+        <div class="room-text">
+          <p class="kicker">${p.kicker}</p>
           <h3 id="${project.id}-title">${esc(project.name)}</h3>
-          <p>${esc(p.tagline)}</p>
-        </header>
-        <dl class="project-facts">
-${['context', 'solution', 'detail']
-  .map(key => `          <div><dt>${t.work.labels[key]}</dt><dd>${esc(p[key])}</dd></div>`)
-  .join('\n')}
-        </dl>${links.length ? `\n        <p class="project-links">${links.join(' ')}</p>` : ''}
+          <p>${esc(p.text)}</p>
+          <p class="stack">${project.stack}</p>
+          <p class="link-row">${links.join(' ')}</p>
+        </div>
+${shots(project, lang, index === 0)}
+        </div>
       </article>`;
 }
 
@@ -148,97 +150,56 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="${esc(t.toTop)}">${NAME}</a>
-      <nav class="nav-links" id="mainNav" aria-label="${t.mainNav}">
+      <nav class="nav-links" aria-label="${t.mainNav}">
         ${nav}
       </nav>
-      <div class="header-actions">
-        ${languageLink(lang, 'home')}
-        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">${t.menu}</button>
-      </div>
+      ${languageLink(lang, 'home')}
     </div>
   </header>
 
   <main id="main">
     <section class="hero container" id="top">
+      <p class="kicker" lang="en">${ROLE}</p>
       <h1>${esc(t.hero.title)}</h1>
-      <p>${esc(t.hero.lead)}</p>
+      <p class="lead">${esc(t.hero.lead)}</p>
     </section>
 
-    <section id="work" class="section container" aria-labelledby="work-title">
-      <header class="section-head">
-        <h2 id="work-title">${t.work.title}</h2>
-        <p>${esc(t.work.lead)}</p>
-      </header>
-
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title" class="visually-hidden">${t.work.title}</h2>
 ${PROJECTS.map((project, i) => projectArticle(project, lang, i)).join('\n\n')}
     </section>
 
-    <section id="services" class="section container" aria-labelledby="services-title">
-      <h2 id="services-title" class="section-head">${t.capabilities.title}</h2>
-      <ul class="capabilities fade-in">
-${t.capabilities.items.map(([name, line]) => `        <li><h3>${name}</h3><p>${line}</p></li>`).join('\n')}
+    <section id="experience" class="container block" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="label">${t.experience.title}</h2>
+      <ul>
+${t.experience.rows.map(([role, org, when]) => `        <li class="row"><strong>${role}</strong><span>${org}</span><span class="when">${when}</span></li>`).join('\n')}
       </ul>
     </section>
 
-    <section id="experience" class="section container" aria-labelledby="experience-title">
-      <h2 id="experience-title" class="section-head">${t.experience.title}</h2>
-${t.experience.jobs
-  .map(
-    job => `      <article class="row fade-in">
-        <p class="row-label">${job.when}</p>
-        <div>
-          <h3>${job.role}</h3>
-          <p class="row-org">${job.org}</p>
-          <ul>
-${job.points.map(point => `            <li>${esc(point)}</li>`).join('\n')}
-          </ul>
-        </div>
-      </article>`,
-  )
-  .join('\n')}
-      <div class="row fade-in">
-        <p class="row-label">${t.experience.education}</p>
-        <div>
-${t.experience.studies.map(([title, detail]) => `          <h3>${title}</h3>\n          <p class="row-org">${detail}</p>`).join('\n')}
-        </div>
-      </div>
+    <section id="about" class="container block" aria-labelledby="about-title">
+      <h2 id="about-title" class="label">${t.about.title}</h2>
+      <p class="statement" id="services">${esc(t.about.text)}</p>
     </section>
 
-    <section id="about" class="section container about" aria-labelledby="about-title">
-      <picture class="about-photo fade-in">
-        <source srcset="/assets/Profile.webp" type="image/webp" />
-        <img src="/assets/Profile.jpg" alt="${esc(t.about.photo)}" width="440" height="440" loading="lazy" decoding="async" />
-      </picture>
-      <div class="fade-in">
-        <h2 id="about-title">${t.about.title}</h2>
-        <p class="about-text">${esc(t.about.text)}</p>
-        <h3 class="about-tech-title">${t.about.tech}</h3>
-        <p>${TECH.join(', ')}</p>
+    <section id="contact" class="container block" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="label">${t.contact.title}</h2>
+      <div>
+        <p class="link-row"><a href="${mailto}">${EMAIL}</a></p>
+        <p class="link-row">
+          <a href="${CV[lang]}" download hreflang="${lang}">${t.contact.cv}</a>
+          ${ext(SOCIAL.linkedin, 'LinkedIn')}
+          ${ext(SOCIAL.github, 'GitHub')}
+        </p>
       </div>
-    </section>
-
-    <section id="contact" class="section container contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">${t.contact.title}</h2>
-      <p>${t.contact.lead}</p>
-      <p class="contact-email"><a href="${mailto}">${EMAIL}</a></p>
-      <button class="text-button btn-copy-email" type="button" data-email="${EMAIL}" data-copied="${t.contact.copied}">${t.contact.copy}</button>
-      <ul class="contact-links">
-        <li><a href="${CV.es}" download hreflang="es">${t.contact.cvEs}</a></li>
-        <li><a href="${CV.en}" download hreflang="en">${t.contact.cvEn}</a></li>
-        <li>${ext(SOCIAL.linkedin, 'LinkedIn')}</li>
-        <li>${ext(SOCIAL.github, 'GitHub')}</li>
-      </ul>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 ${NAME}. ${t.footer.brand}</p>
-      <p><a href="${path(lang, 'links')}">${t.footer.links}</a></p>
+      <p>© 2026 ${NAME} · ${t.footer.brand}</p>
+      <p class="link-row"><a href="${path(lang, 'links')}">${t.footer.links}</a></p>
     </div>
   </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="/js/main.js"></script>
 ${analytics}
@@ -268,9 +229,8 @@ ${head({ lang, page: 'links', title: l.title, description: l.description, preloa
     </div>
 
     <header class="links-header">
-      <img src="/assets/Profile-192.webp" alt="${esc(t.about.photo)}" width="96" height="96" />
       <h1>${NAME}</h1>
-      <p>${l.role}</p>
+      <p lang="en">${ROLE}</p>
     </header>
 
     <nav aria-label="${l.main}">
@@ -283,7 +243,7 @@ ${cvs.map(([code, label]) => `        <li><a href="${CV[code]}" download hreflan
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">${l.projects}</h2>
       <ul class="links-list">
-${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.projects[p.id].tagline))}</li>`).join('\n')}
+${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.projects[p.id].kicker))}</li>`).join('\n')}
       </ul>
     </section>
 
