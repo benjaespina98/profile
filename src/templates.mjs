@@ -1,7 +1,7 @@
 // HTML templates. Pure functions of (language) so the output is reproducible and committed.
 import { CV, EMAIL, LANGS, NAME, PROJECTS, ROLE, SITE, SOCIAL, TECH, TEXT } from './content.mjs';
 
-const OG_VERSION = 1;
+const OG_VERSION = 3;
 
 /** @param {unknown} value */
 const esc = value =>

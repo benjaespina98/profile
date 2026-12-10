@@ -40,7 +40,7 @@ export const TEXT = {
   es: {
     locale: 'es_AR',
     title: `${NAME} | ${ROLE}`,
-    description: 'Desarrollo de aplicaciones web y análisis funcional, desde el relevamiento de requerimientos hasta la puesta en producción.',
+    description: 'Análisis, diseño y desarrollo de soluciones digitales.',
     ogAlt: `${NAME}. Software claro para procesos reales.`,
     skip: 'Saltar al contenido',
     toTop: `${NAME}, volver arriba`,
@@ -49,7 +49,7 @@ export const TEXT = {
     nav: { work: 'Proyectos', experience: 'Experiencia', contact: 'Contacto' },
     hero: {
       title: 'Software claro para procesos reales.',
-      lead: 'Desarrollo de aplicaciones web y análisis funcional, desde el relevamiento de requerimientos hasta la puesta en producción.',
+      lead: 'Análisis, diseño y desarrollo de soluciones digitales.',
     },
     work: { title: 'Proyectos', open: 'Ver aplicación', code: 'Código', desktop: 'en computadora', phone: 'en el celular' },
     projects: {
@@ -71,8 +71,8 @@ export const TEXT = {
       rows: [
         ['Desarrollador Full Stack', 'Playa y Sol S.A.S.', '2026 - Actualidad'],
         ['Analista Funcional Técnico', 'URG Urgencias, Grupo OSDE', 'Dic 2023 - Mar 2025'],
-        ['Ingeniería en Sistemas de Información', 'UTN, FRC', 'Tesis aprobada'],
-        ['Licenciatura en Seguridad Informática', 'UTN', 'En curso'],
+        ['Ingeniería en Sistemas de Información', 'Universidad Tecnológica Nacional', 'En curso'],
+        ['Licenciatura en Seguridad Informática', 'Universidad Tecnológica Nacional', 'En curso'],
       ],
     },
     about: { title: 'Enfoque', text: 'El análisis funcional define el método: preguntas precisas, alcance claro y atención al detalle.' },
@@ -99,7 +99,7 @@ export const TEXT = {
   en: {
     locale: 'en_US',
     title: `${NAME} | ${ROLE}`,
-    description: 'Web application development and functional analysis, from requirements gathering to production release.',
+    description: 'Analysis, design and development of digital solutions.',
     ogAlt: `${NAME}. Clear software for real processes.`,
     skip: 'Skip to content',
     toTop: `${NAME}, back to top`,
@@ -108,7 +108,7 @@ export const TEXT = {
     nav: { work: 'Projects', experience: 'Experience', contact: 'Contact' },
     hero: {
       title: 'Clear software for real processes.',
-      lead: 'Web application development and functional analysis, from requirements gathering to production release.',
+      lead: 'Analysis, design and development of digital solutions.',
     },
     work: { title: 'Projects', open: 'View app', code: 'Source code', desktop: 'on desktop', phone: 'on a phone' },
     projects: {
@@ -130,8 +130,8 @@ export const TEXT = {
       rows: [
         ['Full Stack Developer', 'Playa y Sol S.A.S.', '2026 - Present'],
         ['Technical Functional Analyst', 'URG Urgencias, Grupo OSDE', 'Dec 2023 - Mar 2025'],
-        ['Information Systems Engineering', 'UTN, FRC', 'Thesis approved'],
-        ['B.Sc. in Information Security', 'UTN', 'In progress'],
+        ['Information Systems Engineering', 'Universidad Tecnológica Nacional', 'In progress'],
+        ['B.Sc. in Information Security', 'Universidad Tecnológica Nacional', 'In progress'],
       ],
     },
     about: { title: 'Approach', text: 'Functional analysis sets the method: precise questions, clear scope and attention to detail.' },
