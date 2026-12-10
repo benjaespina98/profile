@@ -12,7 +12,7 @@ Sober and impersonal. No long dashes. "Benjamin" without accent. In the footer "
 `assets/{id}-600.webp`, `{id}-1280.webp` (desktop) and `{id}-phone.webp`. dividimos? shows made-up people and amounts. Rincones shows its sign-in screen; a view of a cellar with made-up bottles would say more.
 
 ## Pending
-1. Résumés: only the PDFs are in the repository. They still show "Benjamín" and the Claude Code sentence.
+1. Résumés: `cv/` holds the current Full Stack PDFs, without photo.
 2. `assets/Resume_*.pdf`: old, unlinked, still public.
 3. `assets/Profile*`: no longer used by the home page or /links.
 4. Playa y Sol's quote builder is left out of the projects for now.
