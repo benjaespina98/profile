@@ -245,7 +245,7 @@ p { text-wrap: pretty; }
   .room-inner { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ---- Experience, approach, contact ---- */
+/* ---- Experience and contact ---- */
 .block {
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr);
@@ -266,7 +266,7 @@ p { text-wrap: pretty; }
 .row strong { color: var(--text); font-weight: 500; }
 .row span { color: var(--muted); }
 .row .when { text-align: right; }
-#contact .label { padding-top: 0.75rem; }
+#contact .label { padding-top: 0.45rem; }
 
 .statement {
   max-width: 34rem;
@@ -276,6 +276,7 @@ p { text-wrap: pretty; }
   line-height: 1.5;
 }
 
+#contact .statement { margin-bottom: 0.75rem; }
 #contact .link-row a { overflow-wrap: anywhere; }
 
 @media (max-width: 799px) {

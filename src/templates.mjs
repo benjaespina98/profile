@@ -179,14 +179,10 @@ ${t.experience.rows.map(([role, org, when]) => `        <li class="row"><strong>
       </ul>
     </section>
 
-    <section id="about" class="container block" aria-labelledby="about-title">
-      <h2 id="about-title" class="label">${t.about.title}</h2>
-      <p class="statement" id="services">${esc(t.about.text)}</p>
-    </section>
-
     <section id="contact" class="container block" aria-labelledby="contact-title">
       <h2 id="contact-title" class="label">${t.contact.title}</h2>
-      <div>
+      <div id="services">
+        <p class="statement" id="about">${esc(t.contact.lead)}</p>
         <p class="link-row"><a href="${mailto}">${EMAIL}</a></p>
         <p class="link-row">
           <a href="${CV[lang]}" download hreflang="${lang}">${t.contact.cv}</a>

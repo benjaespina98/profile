@@ -76,9 +76,9 @@ export const TEXT = {
         ['Licenciatura en Seguridad Informática', 'Universidad Tecnológica Nacional', 'En curso'],
       ],
     },
-    about: { title: 'Enfoque', text: 'El análisis funcional define el método: preguntas precisas, alcance claro y atención al detalle.' },
     contact: {
       title: 'Contacto',
+      lead: 'Hablemos de tu proyecto.',
       subject: 'Contacto desde el portfolio',
       copy: 'Copiar email',
       copied: 'Email copiado',
@@ -135,9 +135,9 @@ export const TEXT = {
         ['B.Sc. in Information Security', 'Universidad Tecnológica Nacional', 'In progress'],
       ],
     },
-    about: { title: 'Approach', text: 'Functional analysis sets the method: precise questions, clear scope and attention to detail.' },
     contact: {
       title: 'Contact',
+      lead: 'Let\'s talk about your project.',
       subject: 'Contact from your portfolio',
       copy: 'Copy email',
       copied: 'Email copied',
