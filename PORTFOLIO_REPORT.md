@@ -6,7 +6,7 @@ Last update: 2026-12-10.
 Light, quiet palette with one tinted band per project. Source Serif 4 for headings, Inter for text. Type-only hero. Each project shows a browser frame (16:10) and a phone frame (390 x 844) with real screenshots of the public apps; below 600 px only the phone. No photo and no animations.
 
 ## Copy rules
-Sober and impersonal. No long dashes. "Benjamin" without accent. "200ok.dev" is plain text, never a link. No invented figures. `npm run validate` checks the dash, name and link rules.
+Sober and impersonal. No long dashes. "Benjamin" without accent. In the footer "200ok.dev" links to its Instagram; it is never presented as a web domain. No invented figures. `npm run validate` checks the dash, name and link rules.
 
 ## Screenshots
 `assets/{id}-600.webp`, `{id}-1280.webp` (desktop) and `{id}-phone.webp`. dividimos? shows made-up people and amounts. Rincones shows its sign-in screen; a view of a cellar with made-up bottles would say more.

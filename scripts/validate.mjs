@@ -46,7 +46,10 @@ for (const [file, expected] of Object.entries(outputs())) {
   }
 
   const anchors = actual.match(/<a\b[\s\S]*?<\/a>/g) ?? [];
-  if (anchors.some(anchor => anchor.includes('200ok'))) errors.push(`${file}: 200ok.dev must be plain text`);
+  // 200ok.dev is not a domain of ours: when it is a link, it goes to its Instagram.
+  if (anchors.some(anchor => anchor.includes('200ok') && !anchor.includes('href="https://www.instagram.com/200ok.dev/"'))) {
+    errors.push(`${file}: 200ok.dev may only link to its Instagram`);
+  }
 
   // Copy rules apply to what people and search engines read, not to code.
   const readable = actual.replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '');

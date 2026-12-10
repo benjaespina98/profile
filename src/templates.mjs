@@ -11,6 +11,9 @@ const esc = value =>
 const ext = (href, label, attrs = '') =>
   `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"${attrs}>${label}</a>`;
 
+/** Footer line with the brand name linking to its Instagram. */
+const brandLine = lang => TEXT[lang].footer.brand.replace('200ok.dev', ext(SOCIAL.brand, '200ok.dev'));
+
 const path = (lang, page) => (page === 'links' ? `/${lang}/links` : `/${lang}`);
 const other = lang => (lang === 'es' ? 'en' : 'es');
 
@@ -196,7 +199,7 @@ ${t.experience.rows.map(([role, org, when]) => `        <li class="row"><strong>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 ${NAME} · ${t.footer.brand}</p>
+      <p>© 2026 ${NAME} · ${brandLine(lang)}</p>
       <p class="link-row"><a href="${path(lang, 'links')}">${t.footer.links}</a></p>
     </div>
   </footer>
@@ -259,7 +262,7 @@ ${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.
     </section>
 
     <footer class="links-footer">
-      <p>${t.footer.brand}</p>
+      <p>${brandLine(lang)}</p>
     </footer>
   </main>
 

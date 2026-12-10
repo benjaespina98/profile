@@ -11,6 +11,7 @@ export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/in/benjamin-espina/',
   github: 'https://github.com/benjaespina98/',
   instagram: 'https://www.instagram.com/benjaespina_/',
+  brand: 'https://www.instagram.com/200ok.dev/',
 };
 
 export const CV = {

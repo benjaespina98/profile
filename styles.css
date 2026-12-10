@@ -299,6 +299,8 @@ p { text-wrap: pretty; }
   padding-block: 1rem;
 }
 
+.site-footer p a, .links-footer a { display: inline-block; padding-block: 0.7rem; }
+
 /* ---- Toast ---- */
 .toast {
   position: fixed;
