@@ -26,7 +26,6 @@ export const TECH = [
 
 // Order is the order on the page. Screenshots in /assets: {id}-600.webp, {id}-1200.webp and {id}-phone.webp.
 export const PROJECTS = [
-  { id: 'rincones', name: 'Rincones', stack: 'React · Node.js · MongoDB', url: 'https://rincones.vercel.app' },
   {
     id: 'dollartracker', name: 'Dollar Tracker', stack: 'React · TypeScript · Vite',
     url: 'https://dollartracker.vercel.app/', code: 'https://github.com/benjaespina98/dollartracker',
@@ -35,6 +34,7 @@ export const PROJECTS = [
     id: 'dividimos', name: 'dividimos?', stack: 'Angular · TypeScript',
     url: 'https://dividimos.vercel.app/', code: 'https://github.com/benjaespina98/webdomain',
   },
+  { id: 'rincones', name: 'Rincones', stack: 'React · Node.js · MongoDB', url: 'https://rincones.vercel.app' },
 ];
 
 export const TEXT = {
