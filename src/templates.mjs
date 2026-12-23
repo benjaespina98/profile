@@ -1,7 +1,7 @@
 // HTML templates. Pure functions of (language) so the output is reproducible and committed.
 import { CV, EMAIL, LANGS, NAME, PROJECTS, ROLE, SITE, SOCIAL, TECH, TEXT } from './content.mjs';
 
-const OG_VERSION = 5;
+const OG_VERSION = 6;
 
 /** @param {unknown} value */
 const esc = value =>
@@ -39,8 +39,8 @@ function head({ lang, page, title, description, structuredData = '', extra = '' 
   <meta name="description" content="${esc(description)}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="${NAME}" />
-  <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="${page === 'links' ? '#ffffff' : '#0a0a0b'}" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0c0e" />
 
   <link rel="canonical" href="${url}" />
 ${LANGS.map(l => `  <link rel="alternate" hreflang="${l}" href="${SITE + path(l, page)}" />`).join('\n')}
@@ -160,7 +160,7 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
 <body>
   <a class="skip-link" href="#main">${t.skip}</a>
 
-  <header class="dark">
+  <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="${esc(t.toTop)}">${NAME}</a>
       <nav class="nav-links" aria-label="${t.mainNav}">
@@ -171,7 +171,7 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
   </header>
 
   <main id="main">
-    <section class="hero dark" id="top">
+    <section class="hero" id="top">
       <div class="container hero-text">
         <h1>${esc(t.hero.title)}</h1>
         <p class="lead">${esc(t.hero.lead)}</p>
@@ -203,7 +203,7 @@ ${rows(t.education.rows)}
       </div>
     </section>
 
-    <section id="contact" class="contact dark" aria-labelledby="contact-title">
+    <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="container contact-inner" id="services">
         <div>
           <h2 id="contact-title" class="section-title">${t.contact.title}</h2>
@@ -221,7 +221,7 @@ ${rows(t.education.rows)}
     </section>
   </main>
 
-  <footer class="site-footer dark">
+  <footer class="site-footer">
     <div class="container footer-inner">
       <p>© 2026 ${NAME}</p>
       <p>${brandLine(lang)}</p>
@@ -307,8 +307,8 @@ export function notFoundPage() {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>404 | ${NAME}</title>
   <meta name="robots" content="noindex" />
-  <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0c0e" />
 
 ${ICONS}
 
@@ -316,7 +316,7 @@ ${STYLES}
 </head>
 
 <body>
-  <header class="dark">
+  <header class="site-header">
     <div class="container header-inner"><a class="brand" href="/">${NAME}</a></div>
   </header>
   <main class="container not-found">

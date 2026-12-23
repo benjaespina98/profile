@@ -1,6 +1,6 @@
 /* ==========================================================================
    Benjamin Espina · portfolio
-   Black and white. Each project owns one accent colour, used only as a rule.
+   One continuous dark page. Each project owns one accent colour, used only as a rule.
    Tokens → base → controls → header → hero → projects → background → contact → 404 → motion
    ========================================================================== */
 
@@ -16,11 +16,11 @@
 
 /* ---- Tokens ---- */
 :root {
-  --bg: #ffffff;
-  --alt: #f1f1f2;
-  --text: #0a0a0b;
-  --text-2: #55555a;
-  --line: #d3d3d7;
+  --bg: #0c0c0e;
+  --text: #f5f5f4;
+  --text-2: #b0b0b3;
+  --line: #333338;
+  --edge: #5c5c64;
 
   --green: #35a871;
   --violet: #7f6be6;
@@ -28,16 +28,6 @@
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --radius: 6px;
-}
-
-/* Black sections. Every rule inside keeps using the same tokens. */
-.dark {
-  --bg: #0a0a0b;
-  --text: #f5f5f4;
-  --text-2: #b0b0b3;
-  --line: #37373b;
-  background: var(--bg);
-  color: var(--text);
 }
 
 [data-project='dollartracker'] { --accent: var(--green); }
@@ -54,6 +44,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  background: var(--bg);
 }
 
 body {
@@ -175,7 +166,18 @@ a:hover { text-decoration-thickness: 2px; }
 
 .skip-link:focus { top: 1rem; }
 
-/* ---- Header ---- */
+/* ---- Header: stays in view and marks the current section ---- */
+.site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+
+@media (min-width: 600px) {
+  html { scroll-padding-top: 72px; }
+  .site-header { position: sticky; top: 0; z-index: 10; }
+}
+
+.nav-links a { border-block: 2px solid transparent; color: var(--text-2); }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--text); }
+.nav-links a[aria-current] { border-bottom-color: currentColor; }
+
 .header-inner {
   display: flex;
   align-items: center;
@@ -197,7 +199,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .lang-link { justify-content: flex-end; font-weight: 600; }
-.brand:hover, .nav-links a:hover, .lang-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.brand:hover, .lang-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* ---- Hero: the statement, then an index of the projects ---- */
 .hero-text { padding-block: clamp(2.5rem, 6.5vw, 5.5rem) clamp(2.75rem, 6vw, 5rem); }
@@ -208,7 +210,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.75rem, 2.5vw, 2rem);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .tab {
@@ -223,9 +225,19 @@ a:hover { text-decoration-thickness: 2px; }
 .tab span { color: var(--text-2); }
 .tab:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 
-/* ---- Sections: one background and one large title each ---- */
+/* ---- Sections: one large title each, on the same background ---- */
 #work .section-title { padding-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 #work { padding-block: clamp(3.5rem, 7vw, 6rem) 0; }
+
+/* The same rule opens every block: in the project's colour, or neutral. */
+.project-inner, .background, .contact-inner { position: relative; }
+
+.project-inner::before, .background::before, .contact-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  border-top: 4px solid var(--accent, var(--line));
+}
 
 /* ---- Projects ---- */
 .project { overflow: clip; }
@@ -234,14 +246,6 @@ a:hover { text-decoration-thickness: 2px; }
   display: grid;
   gap: clamp(2.25rem, 4vw, 3.5rem);
   padding-block: clamp(3rem, 6vw, 5.5rem) clamp(4rem, 7vw, 6.5rem);
-}
-
-.project-inner { position: relative; }
-.project-inner::before {
-  content: '';
-  position: absolute;
-  inset: 0 var(--gutter) auto;
-  border-top: 4px solid var(--accent);
 }
 
 .project h3 { font-size: clamp(1.75rem, 3vw, 2.375rem); line-height: 1.1; }
@@ -255,7 +259,8 @@ a:hover { text-decoration-thickness: 2px; }
 .browser {
   overflow: hidden;
   border-radius: 12px;
-  background: #1c1c1f;
+  border: 1px solid var(--edge);
+  background: #232327;
 }
 
 .browser-bar { display: flex; gap: 6px; padding: 10px 14px; }
@@ -264,6 +269,7 @@ a:hover { text-decoration-thickness: 2px; }
 .phone {
   padding: 7px;
   border-radius: 36px;
+  border: 1px solid var(--edge);
   background: #000;
 }
 
@@ -291,7 +297,6 @@ a:hover { text-decoration-thickness: 2px; }
     padding: clamp(3px, 0.4vw, 6px);
     border-radius: clamp(16px, 2.1vw, 30px);
     outline: clamp(3px, 0.4vw, 6px) solid var(--bg);
-    outline-offset: -1px;
   }
 
   .screens-desktop .phone img { border-radius: clamp(13px, 1.75vw, 25px); }
@@ -325,11 +330,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 /* ---- Experience and education ---- */
-#experience { background: var(--alt); }
 .background {
   display: grid;
   gap: 3.5rem;
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(3rem, 5vw, 4.5rem) clamp(4rem, 7vw, 6.5rem);
 }
 
 .rows { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
@@ -341,10 +345,9 @@ a:hover { text-decoration-thickness: 2px; }
   .background { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 6rem); }
 }
 
-/* ---- Contact and footer share the closing black section ---- */
-.contact { padding-block: clamp(4rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem); }
+/* ---- Contact and footer share the closing section ---- */
 .contact .claim { color: var(--text-2); }
-.contact-inner { display: grid; gap: 2.5rem; }
+.contact-inner { display: grid; gap: 2.5rem; padding-block: clamp(3rem, 5vw, 4.5rem) clamp(3.5rem, 6vw, 5.5rem); }
 
 .mail {
   display: flex;
@@ -359,6 +362,8 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 900px) {
   .contact-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 6rem); }
 }
+
+.site-footer { border-top: 1px solid var(--line); }
 
 .footer-inner {
   display: flex;

@@ -3,7 +3,7 @@
 Last update: 2026-12-23.
 
 ## Design
-Black and white. Each section has its own background and a large title: black opening, white Projects, light grey Experience and Education, black Contact. The apps are dark, so they stand out on white.
+One continuous dark page (`#0c0c0e`) with white text, so it reads as a single product. Sections are told apart by a large title, a rule and space, never by a change of background. The menu stays in view from 600 px up and marks the current section.
 
 Colour is a detail: one 4 px rule per project (green Dollar Tracker, violet dividimos?, wine Rincones) in the opening index, above each project, on /links and in the share images. Never as a background. No gradients, shadows or cards.
 
