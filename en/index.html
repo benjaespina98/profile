@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Benjamin Espina" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#0a0a0b" />
 
   <link rel="canonical" href="https://benjaminespina.com/en" />
   <link rel="alternate" hreflang="es" href="https://benjaminespina.com/es" />
@@ -23,7 +23,7 @@
   <meta property="og:title" content="Benjamin Espina | Software Developer" />
   <meta property="og:description" content="Analysis, design and development of digital solutions." />
   <meta property="og:url" content="https://benjaminespina.com/en" />
-  <meta property="og:image" content="https://benjaminespina.com/assets/og-en.png?v=4" />
+  <meta property="og:image" content="https://benjaminespina.com/assets/og-en.png?v=5" />
   <meta property="og:image:alt" content="Benjamin Espina. Clear software for real processes." />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -31,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Benjamin Espina | Software Developer" />
   <meta name="twitter:description" content="Analysis, design and development of digital solutions." />
-  <meta name="twitter:image" content="https://benjaminespina.com/assets/og-en.png?v=4" />
+  <meta name="twitter:image" content="https://benjaminespina.com/assets/og-en.png?v=5" />
   <meta name="twitter:image:alt" content="Benjamin Espina. Clear software for real processes." />
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -49,7 +49,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="dark">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Benjamin Espina, back to top">Benjamin Espina</a>
       <nav class="nav-links" aria-label="Main">
@@ -62,12 +62,12 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
+    <section class="hero dark" id="top">
       <div class="container hero-text">
         <h1>Clear software for real processes.</h1>
         <p class="lead">Analysis, design and development of digital solutions.</p>
       </div>
-      <nav class="tabs" aria-label="Jump to a project">
+      <nav class="tabs container" aria-label="Jump to a project">
         <a class="tab" href="#dollartracker" data-project="dollartracker"><strong>Dollar Tracker</strong><span>Argentine market</span></a>
         <a class="tab" href="#dividimos" data-project="dividimos"><strong>dividimos?</strong><span>Shared expenses</span></a>
         <a class="tab" href="#rincones" data-project="rincones"><strong>Rincones</strong><span>Personal wine cellar</span></a>
@@ -75,8 +75,8 @@
     </section>
 
     <section id="work" aria-labelledby="work-title">
-      <h2 id="work-title" class="visually-hidden">Projects</h2>
-      <article class="project" id="dollartracker" aria-labelledby="dollartracker-title">
+      <h2 id="work-title" class="section-title container">Projects</h2>
+      <article class="project" id="dollartracker" data-project="dollartracker" aria-labelledby="dollartracker-title">
         <div class="container project-inner">
           <div class="project-text">
             <h3 id="dollartracker-title">Dollar Tracker</h3>
@@ -102,7 +102,7 @@
         </div>
       </article>
 
-      <article class="project" id="dividimos" aria-labelledby="dividimos-title">
+      <article class="project" id="dividimos" data-project="dividimos" aria-labelledby="dividimos-title">
         <div class="container project-inner">
           <div class="project-text">
             <h3 id="dividimos-title">dividimos?</h3>
@@ -127,7 +127,7 @@
         </div>
       </article>
 
-      <article class="project" id="rincones" aria-labelledby="rincones-title">
+      <article class="project" id="rincones" data-project="rincones" aria-labelledby="rincones-title">
         <div class="container project-inner">
           <div class="project-text">
             <h3 id="rincones-title">Rincones</h3>
@@ -153,26 +153,31 @@
       </article>
     </section>
 
-    <section id="experience" class="container background">
+    <section id="experience">
+      <div class="container background">
       <div>
-        <h2>Experience</h2>
+        <h2 class="section-title">Experience</h2>
         <ul class="rows">
           <li><strong>Full Stack Developer</strong><span>Playa y Sol S.A.S.</span><span>2026 - Present</span></li>
           <li><strong>Technical Functional Analyst</strong><span>URG Urgencias, Grupo OSDE</span><span>Dec 2023 - Mar 2025</span></li>
         </ul>
       </div>
       <div>
-        <h2>Education</h2>
+        <h2 class="section-title">Education</h2>
         <ul class="rows">
           <li><strong>Information Systems Engineering</strong><span>Universidad Tecnológica Nacional</span><span>In progress</span></li>
           <li><strong>B.Sc. in Information Security</strong><span>Universidad Tecnológica Nacional</span><span>In progress</span></li>
         </ul>
       </div>
+      </div>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
+    <section id="contact" class="contact dark" aria-labelledby="contact-title">
       <div class="container contact-inner" id="services">
-        <h2 id="contact-title"><span class="visually-hidden">Contact. </span><span id="about">Let's talk about your project.</span></h2>
+        <div>
+          <h2 id="contact-title" class="section-title">Contact</h2>
+          <p class="claim" id="about">Let's talk about your project.</p>
+        </div>
         <div class="contact-ways">
           <p class="mail"><a href="mailto:benjaespina98@gmail.com?subject=Contact%20from%20your%20portfolio">benjaespina98@gmail.com</a><button class="copy-email" type="button" data-email="benjaespina98@gmail.com" data-copied="Email copied" data-failed="Could not copy"><span aria-live="polite">Copy email</span></button></p>
           <p class="actions">
@@ -185,7 +190,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer dark">
     <div class="container footer-inner">
       <p>© 2026 Benjamin Espina</p>
       <p>Products published under <a href="https://www.instagram.com/200ok.dev/" target="_blank" rel="noopener noreferrer">200ok.dev</a></p>

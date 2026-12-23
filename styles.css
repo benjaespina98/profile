@@ -1,6 +1,6 @@
 /* ==========================================================================
    Benjamin Espina · portfolio
-   White page, navy ink and one flat colour per project.
+   Black and white. Each project owns one accent colour, used only as a rule.
    Tokens → base → controls → header → hero → projects → background → contact → 404 → motion
    ========================================================================== */
 
@@ -16,22 +16,33 @@
 
 /* ---- Tokens ---- */
 :root {
-  --ink: #14203a;
-  --ink-2: #44506a;
-  --line: #d9dde5;
-  --paper: #ffffff;
+  --bg: #ffffff;
+  --alt: #f1f1f2;
+  --text: #0a0a0b;
+  --text-2: #55555a;
+  --line: #d3d3d7;
 
-  --green: #a5d6b7;
-  --lilac: #c4baf0;
-  --rose: #f0b3b5;
+  --green: #35a871;
+  --violet: #7f6be6;
+  --wine: #d14a63;
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --radius: 6px;
 }
 
-[data-project='dollartracker'], #dollartracker { --field: var(--green); }
-[data-project='dividimos'], #dividimos { --field: var(--lilac); }
-[data-project='rincones'], #rincones { --field: var(--rose); }
+/* Black sections. Every rule inside keeps using the same tokens. */
+.dark {
+  --bg: #0a0a0b;
+  --text: #f5f5f4;
+  --text-2: #b0b0b3;
+  --line: #37373b;
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-project='dollartracker'] { --accent: var(--green); }
+[data-project='dividimos'] { --accent: var(--violet); }
+[data-project='rincones'] { --accent: var(--wine); }
 
 /* ---- Base ---- */
 *, *::before, *::after {
@@ -46,8 +57,8 @@ html {
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 1.0625rem;
   line-height: 1.55;
@@ -65,7 +76,9 @@ ul { list-style: none; }
 p { text-wrap: pretty; }
 strong { font-weight: 600; }
 
-h1, .claim, .contact h2 {
+h2, h3 { font-size: 1.0625rem; font-weight: 650; line-height: 1.4; }
+
+h1, .section-title, .project h3, .contact h2, .not-found :is(h1, h2) {
   font-stretch: 108%;
   font-weight: 560;
   letter-spacing: -0.028em;
@@ -74,9 +87,8 @@ h1, .claim, .contact h2 {
 }
 
 h1 { font-size: clamp(2.625rem, 7.2vw, 5.75rem); }
-.claim { font-size: clamp(1.875rem, 3.6vw, 2.875rem); line-height: 1.08; }
+.section-title, .contact h2, .not-found :is(h1, h2) { font-size: clamp(2.125rem, 4.4vw, 3.5rem); }
 
-h2, h3 { font-size: 1.0625rem; font-weight: 650; line-height: 1.4; }
 
 :focus-visible {
   outline: 3px solid currentColor;
@@ -127,14 +139,13 @@ a:hover { text-decoration-thickness: 2px; }
 .button {
   padding-inline: 1.375rem;
   border-radius: var(--radius);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--text);
+  color: var(--bg);
   text-decoration: none;
   transition: background-color 0.15s ease;
 }
 
-.button:hover { background: #2a3a5e; }
-.button:active { background: #000814; }
+.button:hover { background: var(--text-2); }
 
 .copy-email {
   min-width: 9.5rem;
@@ -149,9 +160,8 @@ a:hover { text-decoration-thickness: 2px; }
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.copy-email:hover { background: rgb(128 140 170 / 0.18); }
-.copy-email[data-state='done'] { border-color: var(--green); background: var(--green); color: var(--ink); }
-.copy-email[data-state='failed'] { border-color: var(--rose); background: var(--rose); color: var(--ink); }
+.copy-email:hover { background: rgb(128 128 128 / 0.2); }
+.copy-email[data-state] { background: var(--text); color: var(--bg); }
 
 .skip-link {
   position: absolute;
@@ -159,15 +169,13 @@ a:hover { text-decoration-thickness: 2px; }
   top: -5rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--bg);
+  color: var(--text);
 }
 
 .skip-link:focus { top: 1rem; }
 
 /* ---- Header ---- */
-.site-header { background: var(--paper); }
-
 .header-inner {
   display: flex;
   align-items: center;
@@ -191,40 +199,55 @@ a:hover { text-decoration-thickness: 2px; }
 .lang-link { justify-content: flex-end; font-weight: 600; }
 .brand:hover, .nav-links a:hover, .lang-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
-/* ---- Hero: the statement, then one tab per project ---- */
+/* ---- Hero: the statement, then an index of the projects ---- */
 .hero-text { padding-block: clamp(2.5rem, 6.5vw, 5.5rem) clamp(2.75rem, 6vw, 5rem); }
 .hero h1 { max-width: 17ch; }
-.lead { max-width: 38rem; margin-top: 1.5rem; color: var(--ink-2); font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.4; }
+.lead { max-width: 38rem; margin-top: 1.5rem; color: var(--text-2); font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.4; }
 
-.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2.5vw, 2rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
 
 .tab {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 88px;
-  padding: 1rem var(--gutter);
-  background: var(--field);
-  line-height: 1.3;
+  padding-block: 1rem;
+  border-top: 4px solid var(--accent);
+  line-height: 1.35;
   text-decoration: none;
 }
 
-.tab:first-child { padding-left: max(var(--gutter), (100vw - 1320px) / 2 + var(--gutter)); }
+.tab strong, .tab span { display: block; }
 .tab strong { font-size: 1.125rem; }
+.tab span { color: var(--text-2); }
 .tab:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
-.tab:focus-visible { outline-offset: -6px; }
+
+/* ---- Sections: one background and one large title each ---- */
+#work .section-title { padding-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+#work { padding-block: clamp(3.5rem, 7vw, 6rem) 0; }
 
 /* ---- Projects ---- */
-.project {
-  overflow: clip;
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
-  background: var(--field);
+.project { overflow: clip; }
+
+.project-inner {
+  display: grid;
+  gap: clamp(2.25rem, 4vw, 3.5rem);
+  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(4rem, 7vw, 6.5rem);
 }
 
-.project-inner { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
-.project h3 { font-size: 1.25rem; }
-.project .claim { margin-block: 0.5rem 1.25rem; }
-.project .claim + p { max-width: 30rem; }
+.project-inner { position: relative; }
+.project-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  border-top: 4px solid var(--accent);
+}
+
+.project h3 { font-size: clamp(1.75rem, 3vw, 2.375rem); line-height: 1.1; }
+.claim { margin-block: 0.625rem 1.25rem; font-size: 1.25rem; font-weight: 550; line-height: 1.35; text-wrap: balance; }
+.project .claim ~ p { max-width: 30rem; }
+.project .claim + p, .stack { color: var(--text-2); }
 .stack { margin-top: 0.75rem; font-size: 0.9375rem; }
 .project .actions { margin-top: 1.75rem; }
 
@@ -232,16 +255,16 @@ a:hover { text-decoration-thickness: 2px; }
 .browser {
   overflow: hidden;
   border-radius: 12px;
-  background: #1d2029;
+  background: #1c1c1f;
 }
 
 .browser-bar { display: flex; gap: 6px; padding: 10px 14px; }
-.browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #4c5162; }
+.browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #6a6a70; }
 
 .phone {
   padding: 7px;
   border-radius: 36px;
-  background: #0b0d13;
+  background: #000;
 }
 
 .phone img { border-radius: 29px; }
@@ -267,7 +290,7 @@ a:hover { text-decoration-thickness: 2px; }
     width: 20%;
     padding: clamp(3px, 0.4vw, 6px);
     border-radius: clamp(16px, 2.1vw, 30px);
-    outline: clamp(3px, 0.4vw, 6px) solid var(--field);
+    outline: clamp(3px, 0.4vw, 6px) solid var(--bg);
     outline-offset: -1px;
   }
 
@@ -280,14 +303,14 @@ a:hover { text-decoration-thickness: 2px; }
   /* Dollar Tracker: the data takes the full width, the text sits above it */
   #dollartracker .project-text {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    column-gap: 4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(3rem, 6vw, 6rem);
   }
   #dollartracker .project-text > :is(h3, .claim) { grid-column: 1; }
   #dollartracker .project-text > :not(h3, .claim) { grid-column: 2; }
   #dollartracker h3 { grid-row: 1; }
-  #dollartracker .claim { grid-row: 2 / span 4; }
-  #dollartracker .claim + p { grid-row: 2; margin-top: 0.6rem; }
+  #dollartracker .claim { grid-row: 2 / span 3; }
+  #dollartracker .claim + p { grid-row: 2; margin-top: 0.625rem; }
   #dollartracker .stack { grid-row: 3; }
   #dollartracker .actions { grid-row: 4; }
 
@@ -302,27 +325,26 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 /* ---- Experience and education ---- */
+#experience { background: var(--alt); }
 .background {
   display: grid;
   gap: 3.5rem;
   padding-block: clamp(4rem, 8vw, 7rem);
 }
 
-.background h2 { font-size: 1.5rem; font-stretch: 108%; letter-spacing: -0.015em; }
-.rows { margin-top: 1rem; }
+.rows { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
 .rows li { padding-block: 1.125rem; border-top: 1px solid var(--line); }
 .rows strong, .rows span { display: block; }
-.rows span { color: var(--ink-2); }
+.rows span { color: var(--text-2); }
 
 @media (min-width: 800px) {
   .background { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 6rem); }
 }
 
-/* ---- Contact and footer share the closing navy field ---- */
-.contact, .site-footer { background: var(--ink); color: var(--paper); }
+/* ---- Contact and footer share the closing black section ---- */
 .contact { padding-block: clamp(4rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem); }
+.contact .claim { color: var(--text-2); }
 .contact-inner { display: grid; gap: 2.5rem; }
-.contact h2 { font-size: clamp(1.875rem, 3.6vw, 2.875rem); line-height: 1.08; }
 
 .mail {
   display: flex;
@@ -334,9 +356,6 @@ a:hover { text-decoration-thickness: 2px; }
 
 .mail a { display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
 .contact .actions { margin-top: 1.5rem; }
-.contact .button { background: var(--paper); color: var(--ink); }
-.contact .button:hover { background: #dfe4ee; }
-
 @media (min-width: 900px) {
   .contact-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 6rem); }
 }
@@ -348,7 +367,7 @@ a:hover { text-decoration-thickness: 2px; }
   justify-content: space-between;
   gap: 0 1.5rem;
   padding-block: 1.25rem;
-  color: #c3cad9;
+  color: var(--text-2);
   font-size: 0.9375rem;
 }
 
@@ -357,7 +376,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---- 404 ---- */
 .not-found { display: grid; gap: 4rem; padding-block: clamp(3rem, 8vw, 7rem); }
-.not-found .claim + p { margin-block: 1rem 1.75rem; color: var(--ink-2); }
+.not-found section > p:first-of-type { margin-block: 1rem 1.75rem; color: var(--text-2); }
 
 @media (min-width: 800px) {
   .not-found { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -367,8 +386,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 599px) {
   .header-inner { flex-wrap: wrap; padding-block: 0.5rem; }
   .nav-links { order: 3; width: 100%; }
-  .tab, .tab:first-child { min-height: 72px; padding: 0.75rem 0.5rem; text-align: center; }
-  .tab strong { font-size: 1rem; }
+  .tab strong { font-size: 0.9375rem; }
   .tab span { display: none; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
   .footer-inner p:last-child { margin-left: 0; }

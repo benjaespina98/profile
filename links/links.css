@@ -17,7 +17,7 @@
 
 .links-header { margin-block: 2.5rem 2rem; }
 .links-header h1 { font-size: clamp(2.25rem, 9vw, 3rem); }
-.links-header p { margin-top: 0.5rem; color: var(--ink-2); }
+.links-header p { margin-top: 0.5rem; color: var(--text-2); }
 
 .links-wrap section { margin-top: 2.75rem; }
 .links-wrap h2 { margin-bottom: 0.75rem; }
@@ -41,17 +41,15 @@
   text-underline-offset: 0.25em;
 }
 
-.links-list span { color: var(--ink-2); font-size: 0.9375rem; overflow-wrap: anywhere; }
+.links-list span { color: var(--text-2); font-size: 0.9375rem; overflow-wrap: anywhere; }
 
-/* Projects keep the colour they have on the home page */
-.links-list li:has(.swatch) { border: 0; }
-.links-list .swatch { padding-inline: 1.25rem; background: var(--field); }
-.links-list .swatch span { color: inherit; }
+.links-list li:has([data-project]) { border: 0; }
+.links-list [data-project] { border-top: 4px solid var(--accent); }
 
 .with-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding-bottom: 0; }
 .links-list .with-copy a { flex: 1 0 auto; }
 .with-copy .copy-email { margin-block: 0.375rem; }
 .links-list .copy-email span { color: inherit; }
 
-.links-footer { margin-top: 3rem; color: var(--ink-2); font-size: 0.9375rem; }
+.links-footer { margin-top: 3rem; color: var(--text-2); font-size: 0.9375rem; }
 .links-footer a { display: inline-block; padding-block: 0.7rem; }

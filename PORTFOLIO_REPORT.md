@@ -3,7 +3,9 @@
 Last update: 2026-12-23.
 
 ## Design
-White page, navy ink (`#14203a`) and one flat colour per project: green for Dollar Tracker, lilac for dividimos?, rose for Rincones. The colour identifies the project everywhere: the tabs under the statement, its section, /links and the share images. No gradients, no shadows, no cards.
+Black and white. Each section has its own background and a large title: black opening, white Projects, light grey Experience and Education, black Contact. The apps are dark, so they stand out on white.
+
+Colour is a detail: one 4 px rule per project (green Dollar Tracker, violet dividimos?, wine Rincones) in the opening index, above each project, on /links and in the share images. Never as a background. No gradients, shadows or cards.
 
 One typeface, Archivo (Omnibus-Type, SIL Open Font License, copy in `assets/fonts`). Weight and width carry the hierarchy.
 

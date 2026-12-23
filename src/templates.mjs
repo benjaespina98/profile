@@ -1,7 +1,7 @@
 // HTML templates. Pure functions of (language) so the output is reproducible and committed.
 import { CV, EMAIL, LANGS, NAME, PROJECTS, ROLE, SITE, SOCIAL, TECH, TEXT } from './content.mjs';
 
-const OG_VERSION = 4;
+const OG_VERSION = 5;
 
 /** @param {unknown} value */
 const esc = value =>
@@ -40,7 +40,7 @@ function head({ lang, page, title, description, structuredData = '', extra = '' 
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="${NAME}" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="${page === 'links' ? '#ffffff' : '#0a0a0b'}" />
 
   <link rel="canonical" href="${url}" />
 ${LANGS.map(l => `  <link rel="alternate" hreflang="${l}" href="${SITE + path(l, page)}" />`).join('\n')}
@@ -128,7 +128,7 @@ function projectArticle(project, lang, index) {
   const p = t.projects[project.id];
   const link = (href, text, style) => ext(href, text, ` class="${style}" aria-label="${esc(`${text}: ${project.name}`)}"`);
   const links = [link(project.url, t.work.open, 'button'), project.code && link(project.code, t.work.code, 'link')].filter(Boolean);
-  return `      <article class="project" id="${project.id}" aria-labelledby="${project.id}-title">
+  return `      <article class="project" id="${project.id}" data-project="${project.id}" aria-labelledby="${project.id}-title">
         <div class="container project-inner">
           <div class="project-text">
             <h3 id="${project.id}-title">${esc(project.name)}</h3>
@@ -160,7 +160,7 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
 <body>
   <a class="skip-link" href="#main">${t.skip}</a>
 
-  <header class="site-header">
+  <header class="dark">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="${esc(t.toTop)}">${NAME}</a>
       <nav class="nav-links" aria-label="${t.mainNav}">
@@ -171,39 +171,44 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
+    <section class="hero dark" id="top">
       <div class="container hero-text">
         <h1>${esc(t.hero.title)}</h1>
         <p class="lead">${esc(t.hero.lead)}</p>
       </div>
-      <nav class="tabs" aria-label="${t.work.index}">
+      <nav class="tabs container" aria-label="${t.work.index}">
 ${PROJECTS.map(p => `        <a class="tab" href="#${p.id}" data-project="${p.id}"><strong>${esc(p.name)}</strong><span>${t.projects[p.id].kicker}</span></a>`).join('\n')}
       </nav>
     </section>
 
     <section id="work" aria-labelledby="work-title">
-      <h2 id="work-title" class="visually-hidden">${t.work.title}</h2>
+      <h2 id="work-title" class="section-title container">${t.work.title}</h2>
 ${PROJECTS.map((project, i) => projectArticle(project, lang, i)).join('\n\n')}
     </section>
 
-    <section id="experience" class="container background">
+    <section id="experience">
+      <div class="container background">
       <div>
-        <h2>${t.experience.title}</h2>
+        <h2 class="section-title">${t.experience.title}</h2>
         <ul class="rows">
 ${rows(t.experience.rows)}
         </ul>
       </div>
       <div>
-        <h2>${t.education.title}</h2>
+        <h2 class="section-title">${t.education.title}</h2>
         <ul class="rows">
 ${rows(t.education.rows)}
         </ul>
       </div>
+      </div>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
+    <section id="contact" class="contact dark" aria-labelledby="contact-title">
       <div class="container contact-inner" id="services">
-        <h2 id="contact-title"><span class="visually-hidden">${t.contact.title}. </span><span id="about">${esc(t.contact.lead)}</span></h2>
+        <div>
+          <h2 id="contact-title" class="section-title">${t.contact.title}</h2>
+          <p class="claim" id="about">${esc(t.contact.lead)}</p>
+        </div>
         <div class="contact-ways">
           <p class="mail"><a href="${mailto}">${EMAIL}</a>${copyButton(t)}</p>
           <p class="actions">
@@ -216,7 +221,7 @@ ${rows(t.education.rows)}
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer dark">
     <div class="container footer-inner">
       <p>© 2026 ${NAME}</p>
       <p>${brandLine(lang)}</p>
@@ -265,7 +270,7 @@ ${cvs.map(([code, label]) => `        <li><a href="${CV[code]}" download hreflan
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">${l.projects}</h2>
       <ul class="links-list">
-${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.projects[p.id].kicker), ` class="swatch" data-project="${p.id}"`)}</li>`).join('\n')}
+${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.projects[p.id].kicker), ` data-project="${p.id}"`)}</li>`).join('\n')}
       </ul>
     </section>
 
@@ -303,7 +308,7 @@ export function notFoundPage() {
   <title>404 | ${NAME}</title>
   <meta name="robots" content="noindex" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#0a0a0b" />
 
 ${ICONS}
 
@@ -311,12 +316,12 @@ ${STYLES}
 </head>
 
 <body>
-  <header class="site-header">
+  <header class="dark">
     <div class="container header-inner"><a class="brand" href="/">${NAME}</a></div>
   </header>
   <main class="container not-found">
 ${LANGS.map((lang, i) => `    <section lang="${lang}">
-      <${i ? 'h2' : 'h1'} class="claim">${TEXT[lang].notFound.title}</${i ? 'h2' : 'h1'}>
+      <${i ? 'h2' : 'h1'}>${TEXT[lang].notFound.title}</${i ? 'h2' : 'h1'}>
       <p>${TEXT[lang].notFound.text}</p>
       <p class="actions"><a class="button" href="${path(lang, 'home')}">${TEXT[lang].notFound.home}</a></p>
     </section>`).join('\n')}
