@@ -1,52 +1,20 @@
-/* /es/links and /en/links: one column of rows on top of styles.css */
+/* /es/links and /en/links: a single column of links on top of styles.css */
 .links-wrap {
   width: 100%;
-  max-width: 34rem;
+  max-width: 36rem;
   margin-inline: auto;
   padding: 0.75rem var(--gutter) 2.5rem;
 }
 
 .links-top { display: flex; justify-content: flex-end; }
+.links-header { margin-top: 1rem; text-align: center; }
+.links-header img { width: 72px; height: 72px; margin: 0 auto 1.25rem; }
+.links-header h1 { font-size: 2rem; }
+.links-header p { margin-block: 0.375rem 1.5rem; color: var(--text-2); }
+.links-header .button { justify-content: center; width: 100%; min-height: 52px; }
 
-.links-top a {
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: 44px;
-}
+.links-wrap section { margin-top: 2.25rem; }
+.links-wrap h2 { margin-bottom: 0.75rem; font-size: 1.0625rem; }
 
-.links-header { margin-block: 2.5rem 2rem; }
-.links-header h1 { font-size: clamp(2.25rem, 9vw, 3rem); }
-.links-header p { margin-top: 0.5rem; color: var(--text-2); }
-
-.links-wrap section { margin-top: 2.75rem; }
-.links-wrap h2 { margin-bottom: 0.75rem; }
-
-.links-list li { border-top: 1px solid var(--line); }
-
-.links-list a {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 60px;
-  padding-block: 0.75rem;
-  line-height: 1.35;
-  text-decoration: none;
-}
-
-.links-list a:hover strong {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
-}
-
-.links-list span { color: var(--text-2); font-size: 0.9375rem; overflow-wrap: anywhere; }
-
-.with-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding-bottom: 0; }
-.links-list .with-copy a { flex: 1 0 auto; }
-.with-copy .copy-email { margin-block: 0.375rem; }
-.links-list .copy-email span { color: inherit; }
-
-.links-footer { margin-top: 3rem; color: var(--text-2); font-size: 0.9375rem; }
+.links-footer { margin-top: 2.5rem; color: var(--text-2); font-size: 0.9375rem; text-align: center; }
 .links-footer a { display: inline-block; padding-block: 0.7rem; }

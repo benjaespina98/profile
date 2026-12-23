@@ -16,11 +16,12 @@
 
 /* ---- Tokens ---- */
 :root {
-  --bg: #0c0c0e;
-  --text: #f5f5f4;
-  --text-2: #bdbdc1;
-  --line: #333338;
-  --edge: #5c5c64;
+  --bg: #0b0e14;
+  --panel: #121722;
+  --text: #f3f5f8;
+  --text-2: #b1b8c5;
+  --line: #262d3a;
+  --edge: #485164;
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --radius: 6px;
@@ -60,7 +61,7 @@ p { text-wrap: pretty; }
 strong { font-weight: 600; }
 
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; text-wrap: balance; }
-h1 { font-size: clamp(1.875rem, 3.6vw, 2.75rem); line-height: 1.15; }
+h1 { font-size: clamp(2.25rem, 4.6vw, 3.5rem); line-height: 1.15; }
 h2 { font-size: clamp(1.375rem, 2vw, 1.625rem); }
 h3 { font-size: 1.375rem; }
 
@@ -72,7 +73,7 @@ h3 { font-size: 1.375rem; }
 
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1240px;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -122,10 +123,10 @@ a:hover { text-decoration-thickness: 2px; }
 .button:hover { background: var(--text-2); }
 
 .copy-email {
-  min-width: 9.5rem;
+  min-width: 6.5rem;
   justify-content: center;
-  padding-inline: 1rem;
-  border: 1px solid currentColor;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--edge);
   border-radius: var(--radius);
   background: none;
   color: inherit;
@@ -134,7 +135,7 @@ a:hover { text-decoration-thickness: 2px; }
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.copy-email:hover { background: rgb(128 128 128 / 0.2); }
+.copy-email:hover { background: var(--line); }
 .copy-email[data-state] { background: var(--text); color: var(--bg); }
 
 .skip-link {
@@ -185,32 +186,78 @@ a:hover { text-decoration-thickness: 2px; }
 .brand:hover, .lang-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* ---- Intro ---- */
-.hero { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3.5rem, 8vw, 6rem); }
-.hero h1 { max-width: 31ch; margin-bottom: 1.5rem; }
-.hero p { max-width: 40rem; }
-.hero p + p { margin-top: 1rem; }
-.hero p:not(.actions) { color: var(--text-2); font-size: 1.1875rem; }
+.hero { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3.5rem, 7vw, 5.5rem); }
+.role { margin-top: 0.5rem; color: var(--text-2); font-size: 1.25rem; }
+.summary { max-width: 44rem; margin-top: 2rem; color: var(--text-2); }
+.tagline { margin-bottom: 0.5rem; color: var(--text); font-size: 1.25rem; font-weight: 600; }
 .hero .actions { margin-top: 2rem; }
 
-/* ---- Sections: one grid for all of them, title on the left and content on the right ---- */
-.block { position: relative; display: grid; gap: 1.5rem; padding-block: clamp(2.5rem, 5vw, 4rem); }
-#work > .container { position: relative; padding-top: clamp(2.5rem, 5vw, 4rem); }
+/* ---- Sections: one rule and one title each ---- */
+.block, #work > h2 { position: relative; padding-top: clamp(2.5rem, 5vw, 4rem); }
 
-.block::before, #work > .container::before {
+.block::before, #work > h2::before {
   content: '';
   position: absolute;
   inset: 0 var(--gutter) auto;
   border-top: 1px solid var(--line);
 }
 
+.block { display: grid; gap: 1.5rem; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+
 @media (min-width: 800px) {
   .block { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 3rem; }
 }
 
-/* ---- About ---- */
-.about-text > p { max-width: 42rem; color: var(--text-2); }
-.about-text > p + p { margin-top: 1rem; }
-dl { display: grid; gap: 1.25rem 2rem; margin-top: 2.25rem; }
+/* ---- Projects: the same layout for all ---- */
+.project { display: grid; gap: 2rem; padding-block: clamp(2rem, 4vw, 3rem); }
+.project:last-child { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+.project-text p:not(.actions, .kicker) { max-width: 38rem; margin-top: 0.75rem; color: var(--text-2); }
+.project-text .kicker { color: var(--text-2); font-size: 0.9375rem; }
+.project-text .stack { font-size: 0.9375rem; }
+.project-text .actions { margin-top: 1.25rem; }
+
+/* The phone sets the height and the browser stretches to it, so both always end level. */
+.screens { display: flex; gap: 3%; }
+
+.browser {
+  display: flex;
+  flex: 1.5 1 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #1d2330;
+}
+
+.browser-bar { display: flex; flex: 1; align-items: center; gap: 5px; padding-inline: 12px; }
+.browser-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--edge); }
+
+.phone {
+  flex: 0.4621 1 0;
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+}
+
+@media (min-width: 900px) {
+  .project { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); align-items: center; gap: 3.5rem; }
+}
+
+/* A desktop screenshot is unreadable on a phone: the phone screen stands alone. */
+@media (max-width: 599px) {
+  .browser { display: none; }
+  .phone { flex: 0 0 240px; margin-inline: auto; border-radius: 28px; }
+}
+
+/* ---- Experience, education and skills ---- */
+.rows li + li { margin-top: 2rem; }
+.rows p:not(.row-head) { color: var(--text-2); }
+.rows .row-text { max-width: 44rem; margin-top: 0.625rem; }
+.row-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; }
+.row-head span { color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+dl { display: grid; gap: 1.25rem 2rem; }
 dt { font-weight: 600; }
 dd { color: var(--text-2); }
 
@@ -218,92 +265,49 @@ dd { color: var(--text-2); }
   dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---- Projects ---- */
-.project { overflow: clip; }
+/* ---- Lists of links: contact and /links ---- */
+.entries { display: grid; gap: 0.625rem; }
 
-.project-inner {
-  display: grid;
-  gap: 2.25rem;
-  padding-block: clamp(2.5rem, 5vw, 4rem);
+.entries li {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  transition: border-color 0.15s ease;
 }
 
-.project-text p { max-width: 36rem; }
-.project-text p:not(.actions) { margin-top: 0.875rem; color: var(--text-2); }
-.project-text .stack { font-size: 0.9375rem; }
-.project-text .actions { margin-top: 1.25rem; }
+.entries li:hover, .entries li:focus-within { border-color: var(--edge); }
 
-/* Frames keep the proportions of the screen they show: 16:10 and 390 x 844. */
-.browser {
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--edge);
-  background: #232327;
+.entries a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 68px;
+  padding: 0.625rem 1rem;
+  text-decoration: none;
 }
 
-.browser-bar { display: flex; gap: 6px; padding: 10px 14px; }
-.browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #6a6a70; }
-
-.phone {
-  padding: 7px;
-  border-radius: 36px;
-  border: 1px solid var(--edge);
-  background: #000;
-}
-
-.phone img { border-radius: 29px; }
-
-.screens-desktop { position: relative; }
-.screens-phones { display: flex; justify-content: center; gap: clamp(1rem, 3vw, 2rem); }
-.screens-phones .phone { flex: 0 1 248px; }
-
-/* Several frames side by side are unreadable at phone size: one phone view stands alone. */
-@media (max-width: 599px) {
-  .screens-desktop .browser, .screens-phones .phone:not(:last-child) { display: none; }
-  .screens-desktop .phone { width: 248px; margin-inline: auto; }
-  .screens-phones .phone { flex-basis: 248px; }
-}
-
-@media (min-width: 600px) {
-  .screens-desktop { padding-bottom: 4%; }
-  .screens-desktop .browser { width: 86%; }
-
-  .screens-desktop .phone {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 20%;
-    padding: clamp(3px, 0.4vw, 6px);
-    border-radius: clamp(16px, 2.1vw, 30px);
-    outline: clamp(3px, 0.4vw, 6px) solid var(--bg);
-  }
-
-  .screens-desktop .phone img { border-radius: clamp(13px, 1.75vw, 25px); }
-}
-
-@media (min-width: 900px) {
-  .project-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: center; gap: 3.5rem; }
-}
-
-/* ---- Experience and education ---- */
-.rows li + li { margin-top: 2rem; }
-.rows strong, .rows span { display: block; }
-.rows span, .rows p { color: var(--text-2); }
-.rows p { max-width: 42rem; margin-top: 0.625rem; }
+.entry-text { min-width: 0; line-height: 1.35; }
+.entry-text > * { display: block; }
+.entry-text > span { color: var(--text-2); font-size: 0.9375rem; overflow-wrap: break-word; }
+.icon { flex: none; box-sizing: content-box; width: 22px; height: 22px; padding: 9px; }
+.app-icon { flex: none; width: 40px; height: 40px; border-radius: 9px; }
+.entries .copy-email { flex: none; margin-right: 0.75rem; }
 
 /* ---- Contact and footer ---- */
 .contact-lead { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.015em; }
 .contact-lead + p { max-width: 38rem; margin-top: 0.5rem; color: var(--text-2); }
+#contact .entries { margin-top: 1.75rem; }
+#contact .actions { margin-top: 1.5rem; }
 
-.mail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-  margin-top: 1.25rem;
+@media (min-width: 1000px) {
+  #contact .channels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #contact .channels li:first-child { grid-column: 1 / -1; }
 }
 
-.mail a { display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
-.contact .actions { margin-top: 1rem; }
 .site-footer { border-top: 1px solid var(--line); }
 
 .footer-inner {
@@ -331,26 +335,14 @@ dd { color: var(--text-2); }
 /* ---- Small screens ---- */
 @media (max-width: 599px) {
   .header-inner { flex-wrap: wrap; padding-block: 0.5rem; }
-  .nav-links { order: 3; justify-content: space-between; gap: 0; width: 100%; font-size: 0.9375rem; }
+  .nav-links { order: 3; width: 100%; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
   .footer-inner p:last-child { margin-left: 0; }
 }
 
-/* ---- Motion: only movement, never hidden content ---- */
+/* ---- Motion ---- */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-
-  @supports (animation-timeline: view()) {
-    .screens-desktop .phone, .screens-phones .phone:last-child {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
-    }
-  }
-}
-
-@keyframes rise {
-  from { transform: translateY(32px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

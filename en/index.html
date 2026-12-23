@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Benjamin Espina" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0c0c0e" />
+  <meta name="theme-color" content="#0b0e14" />
 
   <link rel="canonical" href="https://benjaminespina.com/en" />
   <link rel="alternate" hreflang="es" href="https://benjaminespina.com/es" />
@@ -23,7 +23,7 @@
   <meta property="og:title" content="Benjamin Espina | Software Developer" />
   <meta property="og:description" content="Analysis, design and development of digital solutions." />
   <meta property="og:url" content="https://benjaminespina.com/en" />
-  <meta property="og:image" content="https://benjaminespina.com/assets/og-en.png?v=7" />
+  <meta property="og:image" content="https://benjaminespina.com/assets/og-en.png?v=8" />
   <meta property="og:image:alt" content="Benjamin Espina. Clear software for real processes." />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -31,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Benjamin Espina | Software Developer" />
   <meta name="twitter:description" content="Analysis, design and development of digital solutions." />
-  <meta name="twitter:image" content="https://benjaminespina.com/assets/og-en.png?v=7" />
+  <meta name="twitter:image" content="https://benjaminespina.com/assets/og-en.png?v=8" />
   <meta name="twitter:image:alt" content="Benjamin Espina. Clear software for real processes." />
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -53,7 +53,6 @@
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Benjamin Espina, back to top">Benjamin Espina</a>
       <nav class="nav-links" aria-label="Main">
-        <a href="#about">About</a>
         <a href="#work">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
@@ -64,141 +63,147 @@
 
   <main id="main">
     <section class="hero container" id="top">
-      <h1>I'm Benjamin Espina, a software developer in Argentina.</h1>
-      <p>I build clear software for real processes. I take care of the whole path: understanding what is needed, designing it, coding it and putting it into production.</p>
-      <p>I currently work at Playa y Sol, where I am in charge of the internal quoting system. I also build my own apps, which you can see and use further down.</p>
+      <h1>Benjamin Espina</h1>
+      <p class="role">Full stack software developer</p>
+      <div class="summary" id="about">
+        <p class="tagline">Clear software for real processes.</p>
+        <p>Analysis, design and development of digital solutions, from gathering requirements to production. Background in functional analysis and experience in management systems, web applications and databases.</p>
+      </div>
       <p class="actions">
         <a class="button" href="#contact">Contact</a>
         <a class="link" href="/cv/CV_Benjamin_Espina_FullStack_EN.pdf" download hreflang="en">Download CV</a>
       </p>
     </section>
 
-    <section id="about" aria-labelledby="about-title">
-      <div class="container block">
-        <h2 id="about-title">About me</h2>
-        <div class="about-text">
-          <p>I came to development from functional analysis. At URG Urgencias I talked with users at medical centers, turned their requests into requirements and tested each version before it went to production.</p>
-          <p>That stage left me with a way of working: first I understand the problem, then I write code. What matters to me is that the result solves something specific and is useful to the person who uses it.</p>
-          <p>I study Information Systems Engineering and a degree in Information Security at Universidad Tecnológica Nacional.</p>
-          <dl>
-            <div><dt>Interfaces</dt><dd>React, Next.js, Angular, TypeScript</dd></div>
-            <div><dt>Server</dt><dd>Node.js, Express</dd></div>
-            <div><dt>Data</dt><dd>SQL Server, PostgreSQL, MongoDB</dd></div>
-            <div><dt>Languages</dt><dd>Native Spanish, B2 English</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
     <section id="work" aria-labelledby="work-title">
-      <h2 id="work-title" class="container">Projects</h2>
-      <article class="project" id="dollartracker" aria-labelledby="dollartracker-title">
-        <div class="container project-inner">
-          <div class="project-text">
-            <h3 id="dollartracker-title">Dollar Tracker</h3>
-            <p>It brings together on one screen the six dollar rates used in Argentina, plus other currencies, country risk and market data.</p>
-            <p>It keeps the history, can be installed on a phone and stays available offline.</p>
-            <p class="stack">React · TypeScript · Vite</p>
-            <p class="actions"><a href="https://dollartracker.vercel.app/" target="_blank" rel="noopener noreferrer" class="button" aria-label="View app: Dollar Tracker">View app</a>
-              <a href="https://github.com/benjaespina98/dollartracker" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code: Dollar Tracker">Source code</a></p>
-          </div>
-        <div class="screens screens-desktop">
-          <div class="browser">
-            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="/assets/dollartracker-960.webp" srcset="/assets/dollartracker-960.webp 960w, /assets/dollartracker-1920.webp 1920w"
-              sizes="(min-width: 1180px) 560px, (min-width: 900px) 48vw, 80vw" width="1280" height="800"
-              alt="Dollar Tracker on desktop: buy, sell and daily change for six Argentine dollar rates" decoding="async" />
-          </div>
-          <div class="phone">
-            <img src="/assets/dollartracker-phone-390.webp" srcset="/assets/dollartracker-phone-390.webp 390w, /assets/dollartracker-phone-780.webp 780w"
-              sizes="(min-width: 900px) 140px, (min-width: 600px) 160px, 240px" width="390" height="844"
-              alt="Dollar Tracker on a phone: the same rates as a list" decoding="async" />
-          </div>
-        </div>
-        </div>
-      </article>
-
-      <article class="project" id="dividimos" aria-labelledby="dividimos-title">
-        <div class="container project-inner">
-          <div class="project-text">
-            <h3 id="dividimos-title">dividimos?</h3>
-            <p>For settling up after a night out or a trip. You note who paid for what, and the app works out each person's share and who pays whom.</p>
-            <p>The breakdown is shared over WhatsApp. No sign-up needed.</p>
-            <p class="stack">Angular · TypeScript</p>
-            <p class="actions"><a href="https://dividimos.vercel.app/" target="_blank" rel="noopener noreferrer" class="button" aria-label="View app: dividimos?">View app</a>
-              <a href="https://github.com/benjaespina98/webdomain" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code: dividimos?">Source code</a></p>
-          </div>
-        <div class="screens screens-phones">
-          <div class="phone">
-            <img src="/assets/dividimos-load-390.webp" srcset="/assets/dividimos-load-390.webp 390w, /assets/dividimos-load-780.webp 780w"
-              sizes="240px" width="390" height="844"
-              alt="dividimos? on a phone: adding an expense above the list of three expenses" loading="lazy" decoding="async" />
-          </div>
-          <div class="phone">
-            <img src="/assets/dividimos-result-390.webp" srcset="/assets/dividimos-result-390.webp 390w, /assets/dividimos-result-780.webp 780w"
-              sizes="240px" width="390" height="844"
-              alt="dividimos? on a phone: each person's balance and who pays whom" loading="lazy" decoding="async" />
-          </div>
-        </div>
-        </div>
-      </article>
-
-      <article class="project" id="rincones" aria-labelledby="rincones-title">
-        <div class="container project-inner">
-          <div class="project-text">
-            <h3 id="rincones-title">Rincones</h3>
-            <p>It keeps track of the wines you have at home, the ones you already drank and the ones you want to try. A photo of the label is enough to add one, and an AI sommelier helps you choose what to open.</p>
-            <p>It is my largest project: it has user accounts, recommendations and an admin panel.</p>
-            <p class="stack">React · Node.js · MongoDB</p>
-            <p class="actions"><a href="https://rincones.vercel.app" target="_blank" rel="noopener noreferrer" class="button" aria-label="View app: Rincones">View app</a></p>
-          </div>
-        <div class="screens screens-desktop">
-          <div class="browser">
-            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="/assets/rincones-960.webp" srcset="/assets/rincones-960.webp 960w, /assets/rincones-1920.webp 1920w"
-              sizes="(min-width: 1180px) 560px, (min-width: 900px) 48vw, 80vw" width="1280" height="800"
-              alt="Rincones on desktop: six wines in stock with type, year, rating and quantity" loading="lazy" decoding="async" />
-          </div>
-          <div class="phone">
-            <img src="/assets/rincones-phone-390.webp" srcset="/assets/rincones-phone-390.webp 390w, /assets/rincones-phone-780.webp 780w"
-              sizes="(min-width: 900px) 140px, (min-width: 600px) 160px, 240px" width="390" height="844"
-              alt="Rincones on a phone: the same list of wines" loading="lazy" decoding="async" />
-          </div>
-        </div>
-        </div>
-      </article>
-    </section>
-
-    <section id="experience">
-      <div class="container block">
-        <h2>Experience</h2>
-        <ul class="rows">
-          <li><strong>Full Stack Developer</strong><span>Playa y Sol S.A.S.</span><span>2026 - Present</span><p>I design and develop the internal sales management system: quotes in Word and PDF, order building, and price and stock lookup. I build it with Next.js, TypeScript and PostgreSQL, with automated end-to-end tests.</p></li>
-          <li><strong>Technical Functional Analyst</strong><span>URG Urgencias, Grupo OSDE</span><span>Dec 2023 - Mar 2025</span><p>I gathered requirements from medical center users and internal teams, and documented them for the development team. I ran functional tests and SQL Server queries, and helped automate WhatsApp and email notices.</p></li>
-        </ul>
-      </div>
-      <div class="container block">
-        <h2>Education</h2>
-        <ul class="rows">
-          <li><strong>Information Systems Engineering</strong><span>Universidad Tecnológica Nacional</span><span>In progress</span></li>
-          <li><strong>B.Sc. in Information Security</strong><span>Universidad Tecnológica Nacional</span><span>In progress</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="container block" id="services">
-        <h2 id="contact-title">Contact</h2>
-        <div class="contact">
-          <p class="contact-lead">Let's talk about your project.</p>
-          <p>If you have an idea, a process to put in order or a job offer, write to me by email or on LinkedIn.</p>
-          <p class="mail"><a href="mailto:benjaespina98@gmail.com?subject=Contact%20from%20your%20portfolio">benjaespina98@gmail.com</a><button class="copy-email" type="button" data-email="benjaespina98@gmail.com" data-copied="Email copied" data-failed="Could not copy"><span aria-live="polite">Copy email</span></button></p>
+      <h2 class="container" id="work-title">Projects</h2>
+      <article class="project container" id="dollartracker" aria-labelledby="dollartracker-title">
+        <div class="project-text">
+          <p class="kicker">Argentine market</p>
+          <h3 id="dollartracker-title">Dollar Tracker</h3>
+          <p>The six dollar rates used in Argentina on a single screen, together with other currencies, country risk and market data.</p>
+          <p>Includes history, installation on a phone and offline use.</p>
+          <p class="stack">React · TypeScript · Vite</p>
           <p class="actions">
-            <a class="button" href="/cv/CV_Benjamin_Espina_FullStack_EN.pdf" download hreflang="en">Download CV</a>
-            <a href="https://www.linkedin.com/in/benjamin-espina/" target="_blank" rel="noopener noreferrer" class="link">LinkedIn</a>
-            <a href="https://github.com/benjaespina98/" target="_blank" rel="noopener noreferrer" class="link">GitHub</a>
+            <a href="https://dollartracker.vercel.app/" target="_blank" rel="noopener noreferrer" class="button" aria-label="View app: Dollar Tracker">View app</a>
+            <a href="https://github.com/benjaespina98/dollartracker" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code: Dollar Tracker">Source code</a>
           </p>
         </div>
+        <div class="screens">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/assets/projects/dollartracker/desktop-960.webp" srcset="/assets/projects/dollartracker/desktop-960.webp 960w, /assets/projects/dollartracker/desktop-1920.webp 1920w"
+                sizes="(min-width: 1240px) 520px, (min-width: 900px) 44vw, 72vw" width="1280" height="800" alt="Dollar Tracker undefined" decoding="async" />
+          </div>
+          <div class="phone">
+            <img src="/assets/projects/dollartracker/phone-390.webp" srcset="/assets/projects/dollartracker/phone-390.webp 390w, /assets/projects/dollartracker/phone-780.webp 780w"
+                sizes="(min-width: 900px) 170px, (min-width: 600px) 22vw, 240px" width="390" height="844" alt="Dollar Tracker undefined" decoding="async" />
+          </div>
+        </div>
+      </article>
+
+      <article class="project container" id="dividimos" aria-labelledby="dividimos-title">
+        <div class="project-text">
+          <p class="kicker">Shared expenses</p>
+          <h3 id="dividimos-title">dividimos?</h3>
+          <p>Expense splitting for outings, trips and groups. From who paid for what, it works out each person's balance and who pays whom.</p>
+          <p>The breakdown is shared over WhatsApp, with no sign-up.</p>
+          <p class="stack">Angular · TypeScript</p>
+          <p class="actions">
+            <a href="https://dividimos.vercel.app/" target="_blank" rel="noopener noreferrer" class="button" aria-label="View app: dividimos?">View app</a>
+            <a href="https://github.com/benjaespina98/webdomain" target="_blank" rel="noopener noreferrer" class="link" aria-label="Source code: dividimos?">Source code</a>
+          </p>
+        </div>
+        <div class="screens">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/assets/projects/dividimos/desktop-960.webp" srcset="/assets/projects/dividimos/desktop-960.webp 960w, /assets/projects/dividimos/desktop-1920.webp 1920w"
+                sizes="(min-width: 1240px) 520px, (min-width: 900px) 44vw, 72vw" width="1280" height="800" alt="dividimos? undefined" loading="lazy" decoding="async" />
+          </div>
+          <div class="phone">
+            <img src="/assets/projects/dividimos/phone-390.webp" srcset="/assets/projects/dividimos/phone-390.webp 390w, /assets/projects/dividimos/phone-780.webp 780w"
+                sizes="(min-width: 900px) 170px, (min-width: 600px) 22vw, 240px" width="390" height="844" alt="dividimos? undefined" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </article>
+
+      <article class="project container" id="rincones" aria-labelledby="rincones-title">
+        <div class="project-text">
+          <p class="kicker">Personal wine cellar</p>
+          <h3 id="rincones-title">Rincones</h3>
+          <p>Management of a personal wine cellar: stock, bottles already opened and wines to try, with entry from a photo of the label.</p>
+          <p>Includes an AI sommelier, user accounts and an admin panel.</p>
+          <p class="stack">React · Node.js · MongoDB</p>
+          <p class="actions">
+            <a href="https://rincones.vercel.app" target="_blank" rel="noopener noreferrer" class="button" aria-label="View app: Rincones">View app</a>
+          </p>
+        </div>
+        <div class="screens">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/assets/projects/rincones/desktop-960.webp" srcset="/assets/projects/rincones/desktop-960.webp 960w, /assets/projects/rincones/desktop-1920.webp 1920w"
+                sizes="(min-width: 1240px) 520px, (min-width: 900px) 44vw, 72vw" width="1280" height="800" alt="Rincones undefined" loading="lazy" decoding="async" />
+          </div>
+          <div class="phone">
+            <img src="/assets/projects/rincones/phone-390.webp" srcset="/assets/projects/rincones/phone-390.webp 390w, /assets/projects/rincones/phone-780.webp 780w"
+                sizes="(min-width: 900px) 170px, (min-width: 600px) 22vw, 240px" width="390" height="844" alt="Rincones undefined" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="container block" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ul class="rows">
+          <li>
+            <p class="row-head"><strong>Full Stack Developer</strong><span>2026 - Present</span></p>
+            <p>Playa y Sol S.A.S.</p>
+            <p class="row-text">Design and development of the internal sales management system: quotes in Word and PDF, order building, and price and stock lookup. Built with Next.js, TypeScript and PostgreSQL, with automated end-to-end tests.</p>
+          </li>
+          <li>
+            <p class="row-head"><strong>Technical Functional Analyst</strong><span>Dec 2023 - Mar 2025</span></p>
+            <p>URG Urgencias, Grupo OSDE</p>
+            <p class="row-text">Requirements gathering with medical center users and internal teams, and documentation for the development team. Functional testing, SQL Server queries and participation in the automation of WhatsApp and email notices.</p>
+          </li>
+      </ul>
+    </section>
+
+    <section class="container block" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <ul class="rows">
+          <li>
+            <p class="row-head"><strong>Information Systems Engineering</strong><span>In progress</span></p>
+            <p>Universidad Tecnológica Nacional</p>
+          </li>
+          <li>
+            <p class="row-head"><strong>B.Sc. in Information Security</strong><span>In progress</span></p>
+            <p>Universidad Tecnológica Nacional</p>
+          </li>
+      </ul>
+    </section>
+
+    <section class="container block" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <dl>
+        <div><dt>Frontend</dt><dd>React, Next.js, Angular, TypeScript</dd></div>
+        <div><dt>Backend</dt><dd>Node.js, Express</dd></div>
+        <div><dt>Data</dt><dd>SQL Server, PostgreSQL, MongoDB</dd></div>
+        <div><dt>Languages</dt><dd>Native Spanish, B2 English</dd></div>
+      </dl>
+    </section>
+
+    <section class="container block" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div id="services">
+        <p class="contact-lead">Let's talk about your project.</p>
+        <p>For questions, job offers or new projects, write to me through whichever channel you prefer.</p>
+        <ul class="entries channels">
+          <li><a href="mailto:benjaespina98@gmail.com?subject=Contact%20from%20your%20portfolio"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6.5L2 7"/></svg><span class="entry-text"><strong>Email</strong><span>benjaespina98<wbr>@gmail.com</span></span></a><button class="copy-email" type="button" aria-label="Copy email" data-email="benjaespina98@gmail.com" data-copied="Copied" data-failed="Not copied"><span aria-live="polite">Copy</span></button></li>
+          <li><a href="https://www.linkedin.com/in/benjamin-espina/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span class="entry-text"><strong>LinkedIn</strong><span>benjamin-espina</span></span></a></li>
+          <li><a href="https://www.instagram.com/200ok.dev/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="entry-text"><strong>Instagram</strong><span>@200ok.dev</span></span></a></li>
+          <li><a href="https://github.com/benjaespina98/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="entry-text"><strong>GitHub</strong><span>benjaespina98</span></span></a></li>
+        </ul>
+        <p class="actions"><a class="button" href="/cv/CV_Benjamin_Espina_FullStack_EN.pdf" download hreflang="en">Download CV</a></p>
       </div>
     </section>
   </main>

@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { outputs } from '../scripts/build.mjs';
+import { outputs, ROOT } from '../scripts/build.mjs';
 import { resolveHeaders, resolveRedirect } from '../scripts/serve.mjs';
-import { LANGS, PROJECTS, TEXT } from '../src/content.mjs';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { LANGS, TEXT } from '../src/content.mjs';
+import { PROJECTS } from '../src/projects.mjs';
 
 const go = (path, headers) => resolveRedirect(new URL(path, 'http://localhost'), headers)?.location;
 
@@ -51,9 +54,22 @@ test('the 404 page answers in both languages and stays out of search results', (
   }
 });
 
-test('every screenshot has its own description', () => {
-  for (const { id, screens } of PROJECTS) {
-    const count = screens.phones.length + (screens.browser ? 1 : 0);
-    for (const lang of LANGS) assert.equal(new Set(TEXT[lang].projects[id].alts).size, count, `${lang} ${id}`);
+test('every project is complete: data, both languages and images', () => {
+  assert.equal(new Set(PROJECTS.map(p => p.id)).size, PROJECTS.length, 'repeated id');
+  for (const project of PROJECTS) {
+    assert.match(project.id, /^[a-z0-9-]+$/);
+    assert.ok(project.name && project.stack.length, `${project.id}: name and stack`);
+    for (const link of [project.url, project.code ?? project.url]) assert.match(link, /^https:\/\//, project.id);
+    for (const lang of LANGS) assert.ok(project[lang].kicker && project[lang].text.length, `${project.id}: ${lang} texts`);
+    for (const image of ['desktop-960', 'desktop-1920', 'phone-390', 'phone-780', 'icon']) {
+      const file = `assets/projects/${project.id}/${image}.webp`;
+      assert.ok(existsSync(join(ROOT, file)), `missing ${file}: npm run capture -- ${project.id} ${project.url}`);
+    }
+  }
+});
+
+test('Instagram always points to 200ok.dev', () => {
+  for (const [file, html] of Object.entries(outputs())) {
+    for (const [, account] of html.matchAll(/instagram\.com\/([^/"]+)/g)) assert.equal(account, '200ok.dev', file);
   }
 });
