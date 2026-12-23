@@ -1,48 +1,33 @@
 // @ts-check
-
-const VISIBLE_MS = 2600;
+import { showToast } from './toast.js';
 
 /**
- * Clipboard API with a textarea fallback for insecure contexts and older browsers.
+ * Clipboard API with a textarea fallback for insecure contexts.
  * @param {string} text
- * @returns {Promise<boolean>} whether the text reached the clipboard
  */
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
-    return true;
   } catch {
     const tmp = document.createElement('textarea');
     tmp.value = text;
     tmp.style.cssText = 'position:fixed;opacity:0';
     document.body.appendChild(tmp);
     tmp.select();
-    const copied = document.execCommand('copy');
+    document.execCommand('copy');
     tmp.remove();
-    return copied;
   }
 }
 
-/** Wires every `.copy-email[data-email]` button. The result replaces the label for a moment and is announced. */
+/** Wires every `.btn-copy-email[data-email]` button. */
 export function initCopyEmail() {
-  document.querySelectorAll('.copy-email').forEach(button => {
-    const label = button.firstElementChild;
-    if (!(button instanceof HTMLButtonElement) || !label) return;
-    const { email = '', copied = '', failed = '' } = button.dataset;
-    const idle = label.textContent;
-    /** @type {ReturnType<typeof setTimeout> | undefined} */
-    let timer;
+  document.querySelectorAll('.btn-copy-email').forEach(btn => {
+    if (!(btn instanceof HTMLElement) || !btn.dataset.email) return;
+    const { email, copied = '' } = btn.dataset;
 
-    button.addEventListener('click', async () => {
-      const done = await copyText(email);
-      button.focus();
-      label.textContent = done ? copied : failed;
-      button.dataset.state = done ? 'done' : 'failed';
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        label.textContent = idle;
-        delete button.dataset.state;
-      }, VISIBLE_MS);
+    btn.addEventListener('click', async () => {
+      await copyText(email);
+      showToast(`${copied}: ${email}`);
     });
   });
 }

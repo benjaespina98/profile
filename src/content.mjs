@@ -1,5 +1,5 @@
-// Every visible text of the site except the projects (projects.mjs), in both languages. `npm run pages` renders it into /es and /en.
-// Voice: sober and professional; first person only in the introduction. Only facts from the résumés. No long dashes.
+// Every visible text of the site, in both languages. `npm run pages` renders it into /es and /en.
+// Voice: sober and impersonal. No first person, no long dashes.
 
 export const SITE = 'https://benjaminespina.com';
 export const EMAIL = 'benjaespina98@gmail.com';
@@ -23,6 +23,19 @@ export const TECH = [
   'PostgreSQL', 'MongoDB', 'Supabase', 'Vercel', 'Playwright',
 ];
 
+// Order is the order on the page. Screenshots in /assets: {id}-600.webp, {id}-1200.webp and {id}-phone.webp.
+export const PROJECTS = [
+  {
+    id: 'dollartracker', name: 'Dollar Tracker', stack: 'React · TypeScript · Vite',
+    url: 'https://dollartracker.vercel.app/', code: 'https://github.com/benjaespina98/dollartracker',
+  },
+  {
+    id: 'dividimos', name: 'dividimos?', stack: 'Angular · TypeScript',
+    url: 'https://dividimos.vercel.app/', code: 'https://github.com/benjaespina98/webdomain',
+  },
+  { id: 'rincones', name: 'Rincones', stack: 'React · Node.js · MongoDB', url: 'https://rincones.vercel.app' },
+];
+
 export const TEXT = {
   es: {
     locale: 'es_AR',
@@ -35,56 +48,50 @@ export const TEXT = {
     language: 'Idioma',
     nav: { work: 'Proyectos', experience: 'Experiencia', contact: 'Contacto' },
     hero: {
-      role: 'Desarrollador de software full stack',
-      text: 'Desarrollo soluciones digitales para procesos reales, desde el análisis hasta la puesta en producción.',
+      title: 'Software claro para procesos reales.',
+      lead: 'Análisis, diseño y desarrollo de soluciones digitales.',
     },
-    work: { title: 'Proyectos', open: 'Ver aplicación', code: 'Código' },
+    work: { title: 'Proyectos', open: 'Ver aplicación', code: 'Código', desktop: 'en computadora', phone: 'en el celular' },
+    projects: {
+      rincones: {
+        kicker: 'Bodega personal',
+        text: 'Aplicación web para gestionar una colección de vinos, con carga de etiquetas a partir de una foto.',
+      },
+      dollartracker: {
+        kicker: 'Mercado argentino',
+        text: 'Cotizaciones del dólar, riesgo país y mercados, con histórico y uso sin conexión.',
+      },
+      dividimos: {
+        kicker: 'Gastos compartidos',
+        text: 'División de gastos grupales y envío del detalle por WhatsApp, sin registro.',
+      },
+    },
     experience: {
       title: 'Experiencia',
       rows: [
-        ['Desarrollador Full Stack', 'Playa y Sol S.A.S.', '2026 - Actualidad',
-          'Diseño y desarrollo del sistema interno de gestión comercial: presupuestos en Word y PDF, armado de pedidos y consulta de precios y stock. Construido con Next.js, TypeScript y PostgreSQL, con pruebas automáticas de punta a punta.'],
-        ['Analista Funcional Técnico', 'URG Urgencias, Grupo OSDE', 'Dic 2023 - Mar 2025',
-          'Relevamiento de requerimientos con usuarios de centros médicos y áreas internas, y documentación para el equipo de desarrollo. Pruebas funcionales, consultas en SQL Server y participación en la automatización de avisos por WhatsApp y email.'],
-      ],
-    },
-    education: {
-      title: 'Formación',
-      rows: [
+        ['Desarrollador Full Stack', 'Playa y Sol S.A.S.', '2026 - Actualidad'],
+        ['Analista Funcional Técnico', 'URG Urgencias, Grupo OSDE', 'Dic 2023 - Mar 2025'],
         ['Ingeniería en Sistemas de Información', 'Universidad Tecnológica Nacional', 'En curso'],
         ['Licenciatura en Seguridad Informática', 'Universidad Tecnológica Nacional', 'En curso'],
-      ],
-    },
-    skills: {
-      title: 'Conocimientos',
-      rows: [
-        ['Frontend', 'React, Next.js, Angular, TypeScript'],
-        ['Backend', 'Node.js, Express'],
-        ['Datos', 'SQL Server, PostgreSQL, MongoDB'],
-        ['Idiomas', 'Español nativo, inglés B2'],
       ],
     },
     contact: {
       title: 'Contacto',
       lead: 'Hablemos de tu proyecto.',
-      text: 'Para consultas, propuestas laborales o nuevos proyectos, podés escribirme por el medio que prefieras.',
       subject: 'Contacto desde el portfolio',
-      copy: 'Copiar',
-      copied: 'Copiado',
-      copyFailed: 'No se copió',
-      copyLabel: 'Copiar email',
+      copy: 'Copiar email',
+      copied: 'Email copiado',
       cv: 'Descargar CV',
-      cvEs: 'CV en español',
-      cvEn: 'CV en inglés',
+      cvEs: 'CV en español (PDF)',
+      cvEn: 'CV en inglés (PDF)',
     },
     footer: { brand: 'Productos publicados bajo 200ok.dev', links: 'Enlaces' },
-    notFound: { title: 'Esta página no existe.', text: 'El enlace puede estar incompleto o la página cambió de dirección.', home: 'Ir al inicio' },
     links: {
       title: `${NAME} | Enlaces`,
-      description: 'Portfolio, proyectos, CV y contacto.',
-      portfolio: 'Ver portfolio completo',
+      description: 'Portfolio, CV, proyectos y contacto.',
+      portfolio: 'Portfolio',
+      main: 'Enlaces principales',
       projects: 'Proyectos',
-      cv: 'Currículum',
       contact: 'Contacto',
     },
   },
@@ -100,56 +107,50 @@ export const TEXT = {
     language: 'Language',
     nav: { work: 'Projects', experience: 'Experience', contact: 'Contact' },
     hero: {
-      role: 'Full stack software developer',
-      text: 'I develop digital solutions for real processes, from analysis to production.',
+      title: 'Clear software for real processes.',
+      lead: 'Analysis, design and development of digital solutions.',
     },
-    work: { title: 'Projects', open: 'View app', code: 'Source code' },
+    work: { title: 'Projects', open: 'View app', code: 'Source code', desktop: 'on desktop', phone: 'on a phone' },
+    projects: {
+      rincones: {
+        kicker: 'Personal wine cellar',
+        text: 'Web app to manage a wine collection, with label entry from a photo.',
+      },
+      dollartracker: {
+        kicker: 'Argentine market',
+        text: 'Dollar rates, country risk and market data, with history and offline use.',
+      },
+      dividimos: {
+        kicker: 'Shared expenses',
+        text: 'Group expense splitting with the breakdown shared over WhatsApp, no sign-up.',
+      },
+    },
     experience: {
       title: 'Experience',
       rows: [
-        ['Full Stack Developer', 'Playa y Sol S.A.S.', '2026 - Present',
-          'Design and development of the internal sales management system: quotes in Word and PDF, order building, and price and stock lookup. Built with Next.js, TypeScript and PostgreSQL, with automated end-to-end tests.'],
-        ['Technical Functional Analyst', 'URG Urgencias, Grupo OSDE', 'Dec 2023 - Mar 2025',
-          'Requirements gathering with medical center users and internal teams, and documentation for the development team. Functional testing, SQL Server queries and participation in the automation of WhatsApp and email notices.'],
-      ],
-    },
-    education: {
-      title: 'Education',
-      rows: [
+        ['Full Stack Developer', 'Playa y Sol S.A.S.', '2026 - Present'],
+        ['Technical Functional Analyst', 'URG Urgencias, Grupo OSDE', 'Dec 2023 - Mar 2025'],
         ['Information Systems Engineering', 'Universidad Tecnológica Nacional', 'In progress'],
         ['B.Sc. in Information Security', 'Universidad Tecnológica Nacional', 'In progress'],
-      ],
-    },
-    skills: {
-      title: 'Skills',
-      rows: [
-        ['Frontend', 'React, Next.js, Angular, TypeScript'],
-        ['Backend', 'Node.js, Express'],
-        ['Data', 'SQL Server, PostgreSQL, MongoDB'],
-        ['Languages', 'Native Spanish, B2 English'],
       ],
     },
     contact: {
       title: 'Contact',
       lead: 'Let\'s talk about your project.',
-      text: 'For questions, job offers or new projects, write to me through whichever channel you prefer.',
       subject: 'Contact from your portfolio',
-      copy: 'Copy',
-      copied: 'Copied',
-      copyFailed: 'Not copied',
-      copyLabel: 'Copy email',
+      copy: 'Copy email',
+      copied: 'Email copied',
       cv: 'Download CV',
-      cvEs: 'CV in Spanish',
-      cvEn: 'CV in English',
+      cvEs: 'CV in Spanish (PDF)',
+      cvEn: 'CV in English (PDF)',
     },
     footer: { brand: 'Products published under 200ok.dev', links: 'Links' },
-    notFound: { title: 'This page does not exist.', text: 'The link may be incomplete or the page may have moved.', home: 'Go to the home page' },
     links: {
       title: `${NAME} | Links`,
-      description: 'Portfolio, projects, CV and contact.',
-      portfolio: 'View full portfolio',
+      description: 'Portfolio, CV, projects and contact.',
+      portfolio: 'Portfolio',
+      main: 'Main links',
       projects: 'Projects',
-      cv: 'Résumé',
       contact: 'Contact',
     },
   },

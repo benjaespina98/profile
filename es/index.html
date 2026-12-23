@@ -8,8 +8,8 @@
   <meta name="description" content="Análisis, diseño y desarrollo de soluciones digitales." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Benjamin Espina" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#fafaf8" />
 
   <link rel="canonical" href="https://benjaminespina.com/es" />
   <link rel="alternate" hreflang="es" href="https://benjaminespina.com/es" />
@@ -23,7 +23,7 @@
   <meta property="og:title" content="Benjamin Espina | Software Developer" />
   <meta property="og:description" content="Análisis, diseño y desarrollo de soluciones digitales." />
   <meta property="og:url" content="https://benjaminespina.com/es" />
-  <meta property="og:image" content="https://benjaminespina.com/assets/og-es.png?v=8" />
+  <meta property="og:image" content="https://benjaminespina.com/assets/og-es.png?v=9" />
   <meta property="og:image:alt" content="Benjamin Espina. Software claro para procesos reales." />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -31,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Benjamin Espina | Software Developer" />
   <meta name="twitter:description" content="Análisis, diseño y desarrollo de soluciones digitales." />
-  <meta name="twitter:image" content="https://benjaminespina.com/assets/og-es.png?v=8" />
+  <meta name="twitter:image" content="https://benjaminespina.com/assets/og-es.png?v=9" />
   <meta name="twitter:image:alt" content="Benjamin Espina. Software claro para procesos reales." />
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -40,7 +40,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/assets/site.webmanifest" />
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-wdth-normal.woff2" crossorigin />
+
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin-wght-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css" />
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://benjaminespina.com/#website","url":"https://benjaminespina.com/","name":"Benjamin Espina","inLanguage":["es","en"]},{"@type":"Person","@id":"https://benjaminespina.com/#person","name":"Benjamin Espina","url":"https://benjaminespina.com/","jobTitle":"Software Developer","email":"mailto:benjaespina98@gmail.com","description":"Análisis, diseño y desarrollo de soluciones digitales.","address":{"@type":"PostalAddress","addressCountry":"AR"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad Tecnológica Nacional (UTN)"},"knowsAbout":["TypeScript","React","Angular","Next.js","Node.js","SQL Server","PostgreSQL","MongoDB","Supabase","Vercel","Playwright"],"sameAs":["https://www.linkedin.com/in/benjamin-espina/","https://github.com/benjaespina98/"]}]}</script>
@@ -63,157 +65,120 @@
 
   <main id="main">
     <section class="hero container" id="top">
-      <h1>Benjamin Espina</h1>
-      <p class="role">Desarrollador de software full stack</p>
-      <div class="summary" id="about">
-        <p>Desarrollo soluciones digitales para procesos reales, desde el análisis hasta la puesta en producción.</p>
-      </div>
-      <p class="actions">
-        <a class="button" href="#contact">Contacto</a>
-        <a class="link" href="/cv/CV_Benjamin_Espina_FullStack_ES.pdf" download hreflang="es">Descargar CV</a>
-      </p>
+      <p class="kicker" lang="en">Software Developer</p>
+      <h1>Software claro para procesos reales.</h1>
+      <p class="lead">Análisis, diseño y desarrollo de soluciones digitales.</p>
     </section>
 
     <section id="work" aria-labelledby="work-title">
-      <h2 class="container" id="work-title">Proyectos</h2>
-      <article class="project container" id="dollartracker" aria-labelledby="dollartracker-title">
-        <div class="project-text">
+      <h2 id="work-title" class="visually-hidden">Proyectos</h2>
+      <article class="room" id="dollartracker" aria-labelledby="dollartracker-title">
+        <div class="container room-inner">
+        <div class="room-text">
           <p class="kicker">Mercado argentino</p>
           <h3 id="dollartracker-title">Dollar Tracker</h3>
-          <p>Cotizaciones del dólar, otras monedas y riesgo país en una sola pantalla, con histórico y uso sin conexión.</p>
+          <p>Cotizaciones del dólar, riesgo país y mercados, con histórico y uso sin conexión.</p>
           <p class="stack">React · TypeScript · Vite</p>
-          <p class="actions">
-            <a href="https://dollartracker.vercel.app/" target="_blank" rel="noopener noreferrer" class="button" aria-label="Ver aplicación: Dollar Tracker">Ver aplicación</a>
-            <a href="https://github.com/benjaespina98/dollartracker" target="_blank" rel="noopener noreferrer" class="link" aria-label="Código: Dollar Tracker">Código</a>
-          </p>
+          <p class="link-row"><a href="https://dollartracker.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver aplicación: Dollar Tracker">Ver aplicación</a> <a href="https://github.com/benjaespina98/dollartracker" target="_blank" rel="noopener noreferrer" aria-label="Código: Dollar Tracker">Código</a></p>
         </div>
-        <div class="screens">
+        <div class="shots">
           <div class="browser">
             <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="/assets/projects/dollartracker/desktop-960.webp" srcset="/assets/projects/dollartracker/desktop-960.webp 960w, /assets/projects/dollartracker/desktop-1920.webp 1920w"
-                sizes="(min-width: 1240px) 520px, (min-width: 900px) 44vw, 72vw" width="1280" height="800" alt="Dollar Tracker undefined" decoding="async" />
+            <img src="/assets/dollartracker-1280.webp"
+              srcset="/assets/dollartracker-600.webp 600w, /assets/dollartracker-1280.webp 1280w"
+              sizes="(min-width: 1080px) 560px, 90vw" width="1280" height="800"
+              alt="Dollar Tracker en computadora" decoding="async" />
           </div>
           <div class="phone">
-            <img src="/assets/projects/dollartracker/phone-390.webp" srcset="/assets/projects/dollartracker/phone-390.webp 390w, /assets/projects/dollartracker/phone-780.webp 780w"
-                sizes="(min-width: 900px) 170px, (min-width: 600px) 22vw, 240px" width="390" height="844" alt="Dollar Tracker undefined" decoding="async" />
+            <img src="/assets/dollartracker-phone.webp" width="390" height="844" alt="Dollar Tracker en el celular" decoding="async" />
           </div>
+        </div>
         </div>
       </article>
 
-      <article class="project container" id="dividimos" aria-labelledby="dividimos-title">
-        <div class="project-text">
+      <article class="room" id="dividimos" aria-labelledby="dividimos-title">
+        <div class="container room-inner">
+        <div class="room-text">
           <p class="kicker">Gastos compartidos</p>
           <h3 id="dividimos-title">dividimos?</h3>
-          <p>Divide los gastos de un grupo, calcula quién le paga a quién y comparte el resultado por WhatsApp.</p>
+          <p>División de gastos grupales y envío del detalle por WhatsApp, sin registro.</p>
           <p class="stack">Angular · TypeScript</p>
-          <p class="actions">
-            <a href="https://dividimos.vercel.app/" target="_blank" rel="noopener noreferrer" class="button" aria-label="Ver aplicación: dividimos?">Ver aplicación</a>
-            <a href="https://github.com/benjaespina98/webdomain" target="_blank" rel="noopener noreferrer" class="link" aria-label="Código: dividimos?">Código</a>
-          </p>
+          <p class="link-row"><a href="https://dividimos.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver aplicación: dividimos?">Ver aplicación</a> <a href="https://github.com/benjaespina98/webdomain" target="_blank" rel="noopener noreferrer" aria-label="Código: dividimos?">Código</a></p>
         </div>
-        <div class="screens">
+        <div class="shots">
           <div class="browser">
             <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="/assets/projects/dividimos/desktop-960.webp" srcset="/assets/projects/dividimos/desktop-960.webp 960w, /assets/projects/dividimos/desktop-1920.webp 1920w"
-                sizes="(min-width: 1240px) 520px, (min-width: 900px) 44vw, 72vw" width="1280" height="800" alt="dividimos? undefined" loading="lazy" decoding="async" />
+            <img src="/assets/dividimos-1280.webp"
+              srcset="/assets/dividimos-600.webp 600w, /assets/dividimos-1280.webp 1280w"
+              sizes="(min-width: 1080px) 560px, 90vw" width="1280" height="800"
+              alt="dividimos? en computadora" loading="lazy" decoding="async" />
           </div>
           <div class="phone">
-            <img src="/assets/projects/dividimos/phone-390.webp" srcset="/assets/projects/dividimos/phone-390.webp 390w, /assets/projects/dividimos/phone-780.webp 780w"
-                sizes="(min-width: 900px) 170px, (min-width: 600px) 22vw, 240px" width="390" height="844" alt="dividimos? undefined" loading="lazy" decoding="async" />
+            <img src="/assets/dividimos-phone.webp" width="390" height="844" alt="dividimos? en el celular" loading="lazy" decoding="async" />
           </div>
+        </div>
         </div>
       </article>
 
-      <article class="project container" id="rincones" aria-labelledby="rincones-title">
-        <div class="project-text">
+      <article class="room" id="rincones" aria-labelledby="rincones-title">
+        <div class="container room-inner">
+        <div class="room-text">
           <p class="kicker">Bodega personal</p>
           <h3 id="rincones-title">Rincones</h3>
-          <p>Gestión de una bodega de vinos, con carga por foto de la etiqueta y un sommelier con inteligencia artificial.</p>
+          <p>Aplicación web para gestionar una colección de vinos, con carga de etiquetas a partir de una foto.</p>
           <p class="stack">React · Node.js · MongoDB</p>
-          <p class="actions">
-            <a href="https://rincones.vercel.app" target="_blank" rel="noopener noreferrer" class="button" aria-label="Ver aplicación: Rincones">Ver aplicación</a>
-          </p>
+          <p class="link-row"><a href="https://rincones.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Ver aplicación: Rincones">Ver aplicación</a></p>
         </div>
-        <div class="screens">
+        <div class="shots">
           <div class="browser">
             <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="/assets/projects/rincones/desktop-960.webp" srcset="/assets/projects/rincones/desktop-960.webp 960w, /assets/projects/rincones/desktop-1920.webp 1920w"
-                sizes="(min-width: 1240px) 520px, (min-width: 900px) 44vw, 72vw" width="1280" height="800" alt="Rincones undefined" loading="lazy" decoding="async" />
+            <img src="/assets/rincones-1280.webp"
+              srcset="/assets/rincones-600.webp 600w, /assets/rincones-1280.webp 1280w"
+              sizes="(min-width: 1080px) 560px, 90vw" width="1280" height="800"
+              alt="Rincones en computadora" loading="lazy" decoding="async" />
           </div>
           <div class="phone">
-            <img src="/assets/projects/rincones/phone-390.webp" srcset="/assets/projects/rincones/phone-390.webp 390w, /assets/projects/rincones/phone-780.webp 780w"
-                sizes="(min-width: 900px) 170px, (min-width: 600px) 22vw, 240px" width="390" height="844" alt="Rincones undefined" loading="lazy" decoding="async" />
+            <img src="/assets/rincones-phone.webp" width="390" height="844" alt="Rincones en el celular" loading="lazy" decoding="async" />
           </div>
+        </div>
         </div>
       </article>
     </section>
 
-    <section class="container block" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experiencia</h2>
-      <ul class="rows">
-          <li>
-            <p class="row-head"><strong>Desarrollador Full Stack</strong><span>2026 - Actualidad</span></p>
-            <p>Playa y Sol S.A.S.</p>
-            <p class="row-text">Diseño y desarrollo del sistema interno de gestión comercial: presupuestos en Word y PDF, armado de pedidos y consulta de precios y stock. Construido con Next.js, TypeScript y PostgreSQL, con pruebas automáticas de punta a punta.</p>
-          </li>
-          <li>
-            <p class="row-head"><strong>Analista Funcional Técnico</strong><span>Dic 2023 - Mar 2025</span></p>
-            <p>URG Urgencias, Grupo OSDE</p>
-            <p class="row-text">Relevamiento de requerimientos con usuarios de centros médicos y áreas internas, y documentación para el equipo de desarrollo. Pruebas funcionales, consultas en SQL Server y participación en la automatización de avisos por WhatsApp y email.</p>
-          </li>
+    <section id="experience" class="container block" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="label">Experiencia</h2>
+      <ul>
+        <li class="row"><strong>Desarrollador Full Stack</strong><span>Playa y Sol S.A.S.</span><span class="when">2026 - Actualidad</span></li>
+        <li class="row"><strong>Analista Funcional Técnico</strong><span>URG Urgencias, Grupo OSDE</span><span class="when">Dic 2023 - Mar 2025</span></li>
+        <li class="row"><strong>Ingeniería en Sistemas de Información</strong><span>Universidad Tecnológica Nacional</span><span class="when">En curso</span></li>
+        <li class="row"><strong>Licenciatura en Seguridad Informática</strong><span>Universidad Tecnológica Nacional</span><span class="when">En curso</span></li>
       </ul>
     </section>
 
-    <section class="container block" aria-labelledby="education-title">
-      <h2 id="education-title">Formación</h2>
-      <ul class="rows">
-          <li>
-            <p class="row-head"><strong>Ingeniería en Sistemas de Información</strong><span>En curso</span></p>
-            <p>Universidad Tecnológica Nacional</p>
-          </li>
-          <li>
-            <p class="row-head"><strong>Licenciatura en Seguridad Informática</strong><span>En curso</span></p>
-            <p>Universidad Tecnológica Nacional</p>
-          </li>
-      </ul>
-    </section>
-
-    <section class="container block" aria-labelledby="skills-title">
-      <h2 id="skills-title">Conocimientos</h2>
-      <dl>
-        <div><dt>Frontend</dt><dd>React, Next.js, Angular, TypeScript</dd></div>
-        <div><dt>Backend</dt><dd>Node.js, Express</dd></div>
-        <div><dt>Datos</dt><dd>SQL Server, PostgreSQL, MongoDB</dd></div>
-        <div><dt>Idiomas</dt><dd>Español nativo, inglés B2</dd></div>
-      </dl>
-    </section>
-
-    <section class="container block" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contacto</h2>
+    <section id="contact" class="container block" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="label">Contacto</h2>
       <div id="services">
-        <p class="contact-lead">Hablemos de tu proyecto.</p>
-        <p>Para consultas, propuestas laborales o nuevos proyectos, podés escribirme por el medio que prefieras.</p>
-        <ul class="entries channels">
-          <li><a href="mailto:benjaespina98@gmail.com?subject=Contacto%20desde%20el%20portfolio"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6.5L2 7"/></svg><span class="entry-text"><strong>Email</strong><span>benjaespina98<wbr>@gmail.com</span></span></a><button class="copy-email" type="button" aria-label="Copiar email" data-email="benjaespina98@gmail.com" data-copied="Copiado" data-failed="No se copió"><span aria-live="polite">Copiar</span></button></li>
-          <li><a href="https://www.linkedin.com/in/benjamin-espina/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span class="entry-text"><strong>LinkedIn</strong><span>benjamin-espina</span></span></a></li>
-          <li><a href="https://www.instagram.com/200ok.dev/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="entry-text"><strong>Instagram</strong><span>@200ok.dev</span></span></a></li>
-          <li><a href="https://github.com/benjaespina98/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="entry-text"><strong>GitHub</strong><span>benjaespina98</span></span></a></li>
-        </ul>
-        <p class="actions"><a class="button" href="/cv/CV_Benjamin_Espina_FullStack_ES.pdf" download hreflang="es">Descargar CV</a></p>
+        <p class="statement" id="about">Hablemos de tu proyecto.</p>
+        <p class="link-row"><a href="mailto:benjaespina98@gmail.com?subject=Contacto%20desde%20el%20portfolio">benjaespina98@gmail.com</a></p>
+        <p class="link-row">
+          <a href="/cv/CV_Benjamin_Espina_FullStack_ES.pdf" download hreflang="es">Descargar CV</a>
+          <a href="https://www.linkedin.com/in/benjamin-espina/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/benjaespina98/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 Benjamin Espina</p>
-      <p>Productos publicados bajo <a href="https://www.instagram.com/200ok.dev/" target="_blank" rel="noopener noreferrer">200ok.dev</a></p>
-      <p><a href="/es/links">Enlaces</a></p>
+      <p>© 2026 Benjamin Espina · Productos publicados bajo <a href="https://www.instagram.com/200ok.dev/" target="_blank" rel="noopener noreferrer">200ok.dev</a></p>
+      <p class="link-row"><a href="/es/links">Enlaces</a></p>
     </div>
   </footer>
 
   <script type="module" src="/js/main.js"></script>
   <!-- Vercel Web Analytics -->
+  <script type="module" src="/js/analytics.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 
