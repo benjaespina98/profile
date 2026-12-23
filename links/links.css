@@ -43,9 +43,6 @@
 
 .links-list span { color: var(--text-2); font-size: 0.9375rem; overflow-wrap: anywhere; }
 
-.links-list li:has([data-project]) { border: 0; }
-.links-list [data-project] { border-top: 4px solid var(--accent); }
-
 .with-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding-bottom: 0; }
 .links-list .with-copy a { flex: 1 0 auto; }
 .with-copy .copy-email { margin-block: 0.375rem; }

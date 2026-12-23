@@ -1,6 +1,6 @@
 /* ==========================================================================
    Benjamin Espina · portfolio
-   One continuous dark page. Each project owns one accent colour, used only as a rule.
+   One continuous dark page, neutral on purpose: the text speaks and the screenshots bring the colour.
    Tokens → base → controls → header → hero → projects → background → contact → 404 → motion
    ========================================================================== */
 
@@ -18,21 +18,13 @@
 :root {
   --bg: #0c0c0e;
   --text: #f5f5f4;
-  --text-2: #b0b0b3;
+  --text-2: #bdbdc1;
   --line: #333338;
   --edge: #5c5c64;
-
-  --green: #35a871;
-  --violet: #7f6be6;
-  --wine: #d14a63;
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --radius: 6px;
 }
-
-[data-project='dollartracker'] { --accent: var(--green); }
-[data-project='dividimos'] { --accent: var(--violet); }
-[data-project='rincones'] { --accent: var(--wine); }
 
 /* ---- Base ---- */
 *, *::before, *::after {
@@ -67,19 +59,10 @@ ul { list-style: none; }
 p { text-wrap: pretty; }
 strong { font-weight: 600; }
 
-h2, h3 { font-size: 1.0625rem; font-weight: 650; line-height: 1.4; }
-
-h1, .section-title, .project h3, .contact h2, .not-found :is(h1, h2) {
-  font-stretch: 108%;
-  font-weight: 560;
-  letter-spacing: -0.028em;
-  line-height: 1.04;
-  text-wrap: balance;
-}
-
-h1 { font-size: clamp(2.625rem, 7.2vw, 5.75rem); }
-.section-title, .contact h2, .not-found :is(h1, h2) { font-size: clamp(2.125rem, 4.4vw, 3.5rem); }
-
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.875rem, 3.6vw, 2.75rem); line-height: 1.15; }
+h2 { font-size: clamp(1.375rem, 2vw, 1.625rem); }
+h3 { font-size: 1.375rem; }
 
 :focus-visible {
   outline: 3px solid currentColor;
@@ -89,7 +72,7 @@ h1 { font-size: clamp(2.625rem, 7.2vw, 5.75rem); }
 
 .container {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1180px;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -122,13 +105,13 @@ a:hover { text-decoration-thickness: 2px; }
 .button, .link, .copy-email {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 44px;
   font: inherit;
   font-weight: 600;
 }
 
 .button {
-  padding-inline: 1.375rem;
+  padding-inline: 1.25rem;
   border-radius: var(--radius);
   background: var(--text);
   color: var(--bg);
@@ -201,42 +184,38 @@ a:hover { text-decoration-thickness: 2px; }
 .lang-link { justify-content: flex-end; font-weight: 600; }
 .brand:hover, .lang-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
-/* ---- Hero: the statement, then an index of the projects ---- */
-.hero-text { padding-block: clamp(2.5rem, 6.5vw, 5.5rem) clamp(2.75rem, 6vw, 5rem); }
-.hero h1 { max-width: 17ch; }
-.lead { max-width: 38rem; margin-top: 1.5rem; color: var(--text-2); font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.4; }
+/* ---- Intro ---- */
+.hero { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3.5rem, 8vw, 6rem); }
+.hero h1 { max-width: 31ch; margin-bottom: 1.5rem; }
+.hero p { max-width: 40rem; }
+.hero p + p { margin-top: 1rem; }
+.hero p:not(.actions) { color: var(--text-2); font-size: 1.1875rem; }
+.hero .actions { margin-top: 2rem; }
 
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2.5vw, 2rem);
-  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
-}
+/* ---- Sections: one grid for all of them, title on the left and content on the right ---- */
+.block { position: relative; display: grid; gap: 1.5rem; padding-block: clamp(2.5rem, 5vw, 4rem); }
+#work > .container { position: relative; padding-top: clamp(2.5rem, 5vw, 4rem); }
 
-.tab {
-  padding-block: 1rem;
-  border-top: 4px solid var(--accent);
-  line-height: 1.35;
-  text-decoration: none;
-}
-
-.tab strong, .tab span { display: block; }
-.tab strong { font-size: 1.125rem; }
-.tab span { color: var(--text-2); }
-.tab:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
-
-/* ---- Sections: one large title each, on the same background ---- */
-#work .section-title { padding-bottom: clamp(1.75rem, 3vw, 2.5rem); }
-#work { padding-block: clamp(3.5rem, 7vw, 6rem) 0; }
-
-/* The same rule opens every block: in the project's colour, or neutral. */
-.project-inner, .background, .contact-inner { position: relative; }
-
-.project-inner::before, .background::before, .contact-inner::before {
+.block::before, #work > .container::before {
   content: '';
   position: absolute;
   inset: 0 var(--gutter) auto;
-  border-top: 4px solid var(--accent, var(--line));
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 800px) {
+  .block { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 3rem; }
+}
+
+/* ---- About ---- */
+.about-text > p { max-width: 42rem; color: var(--text-2); }
+.about-text > p + p { margin-top: 1rem; }
+dl { display: grid; gap: 1.25rem 2rem; margin-top: 2.25rem; }
+dt { font-weight: 600; }
+dd { color: var(--text-2); }
+
+@media (min-width: 600px) {
+  dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---- Projects ---- */
@@ -244,16 +223,14 @@ a:hover { text-decoration-thickness: 2px; }
 
 .project-inner {
   display: grid;
-  gap: clamp(2.25rem, 4vw, 3.5rem);
-  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(4rem, 7vw, 6.5rem);
+  gap: 2.25rem;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
-.project h3 { font-size: clamp(1.75rem, 3vw, 2.375rem); line-height: 1.1; }
-.claim { margin-block: 0.625rem 1.25rem; font-size: 1.25rem; font-weight: 550; line-height: 1.35; text-wrap: balance; }
-.project .claim ~ p { max-width: 30rem; }
-.project .claim + p, .stack { color: var(--text-2); }
-.stack { margin-top: 0.75rem; font-size: 0.9375rem; }
-.project .actions { margin-top: 1.75rem; }
+.project-text p { max-width: 36rem; }
+.project-text p:not(.actions) { margin-top: 0.875rem; color: var(--text-2); }
+.project-text .stack { font-size: 0.9375rem; }
+.project-text .actions { margin-top: 1.25rem; }
 
 /* Frames keep the proportions of the screen they show: 16:10 and 390 x 844. */
 .browser {
@@ -276,23 +253,24 @@ a:hover { text-decoration-thickness: 2px; }
 .phone img { border-radius: 29px; }
 
 .screens-desktop { position: relative; }
-.screens-phones { display: flex; justify-content: center; gap: clamp(0.75rem, 3vw, 2.5rem); }
-.screens-phones .phone { flex: 0 1 284px; }
+.screens-phones { display: flex; justify-content: center; gap: clamp(1rem, 3vw, 2rem); }
+.screens-phones .phone { flex: 0 1 248px; }
 
 /* Several frames side by side are unreadable at phone size: one phone view stands alone. */
 @media (max-width: 599px) {
   .screens-desktop .browser, .screens-phones .phone:not(:last-child) { display: none; }
-  .screens-desktop .phone { width: 276px; margin-inline: auto; }
-  .screens-phones .phone { flex-basis: 276px; }
+  .screens-desktop .phone { width: 248px; margin-inline: auto; }
+  .screens-phones .phone { flex-basis: 248px; }
 }
 
 @media (min-width: 600px) {
-  .screens-desktop .browser { width: 85%; }
+  .screens-desktop { padding-bottom: 4%; }
+  .screens-desktop .browser { width: 86%; }
 
   .screens-desktop .phone {
     position: absolute;
     right: 0;
-    bottom: -7%;
+    bottom: 0;
     width: 20%;
     padding: clamp(3px, 0.4vw, 6px);
     border-radius: clamp(16px, 2.1vw, 30px);
@@ -303,66 +281,29 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 @media (min-width: 900px) {
-  .project-inner { align-items: center; }
-
-  /* Dollar Tracker: the data takes the full width, the text sits above it */
-  #dollartracker .project-text {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(3rem, 6vw, 6rem);
-  }
-  #dollartracker .project-text > :is(h3, .claim) { grid-column: 1; }
-  #dollartracker .project-text > :not(h3, .claim) { grid-column: 2; }
-  #dollartracker h3 { grid-row: 1; }
-  #dollartracker .claim { grid-row: 2 / span 3; }
-  #dollartracker .claim + p { grid-row: 2; margin-top: 0.625rem; }
-  #dollartracker .stack { grid-row: 3; }
-  #dollartracker .actions { grid-row: 4; }
-
-  /* dividimos?: input and result side by side */
-  #dividimos .project-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
-  #dividimos .screens-phones .phone:first-child { margin-block: 0 4rem; }
-  #dividimos .screens-phones .phone:last-child { margin-block: 4rem 0; }
-
-  /* Rincones: mirrored */
-  #rincones .project-inner { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
-  #rincones .project-text { order: 2; }
+  .project-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: center; gap: 3.5rem; }
 }
 
 /* ---- Experience and education ---- */
-.background {
-  display: grid;
-  gap: 3.5rem;
-  padding-block: clamp(3rem, 5vw, 4.5rem) clamp(4rem, 7vw, 6.5rem);
-}
-
-.rows { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
-.rows li { padding-block: 1.125rem; border-top: 1px solid var(--line); }
+.rows li + li { margin-top: 2rem; }
 .rows strong, .rows span { display: block; }
-.rows span { color: var(--text-2); }
+.rows span, .rows p { color: var(--text-2); }
+.rows p { max-width: 42rem; margin-top: 0.625rem; }
 
-@media (min-width: 800px) {
-  .background { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 6rem); }
-}
-
-/* ---- Contact and footer share the closing section ---- */
-.contact .claim { color: var(--text-2); }
-.contact-inner { display: grid; gap: 2.5rem; padding-block: clamp(3rem, 5vw, 4.5rem) clamp(3.5rem, 6vw, 5.5rem); }
+/* ---- Contact and footer ---- */
+.contact-lead { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.015em; }
+.contact-lead + p { max-width: 38rem; margin-top: 0.5rem; color: var(--text-2); }
 
 .mail {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.25rem;
-  font-size: 1.1875rem;
+  margin-top: 1.25rem;
 }
 
 .mail a { display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
-.contact .actions { margin-top: 1.5rem; }
-@media (min-width: 900px) {
-  .contact-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 6rem); }
-}
-
+.contact .actions { margin-top: 1rem; }
 .site-footer { border-top: 1px solid var(--line); }
 
 .footer-inner {
@@ -390,9 +331,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---- Small screens ---- */
 @media (max-width: 599px) {
   .header-inner { flex-wrap: wrap; padding-block: 0.5rem; }
-  .nav-links { order: 3; width: 100%; }
-  .tab strong { font-size: 0.9375rem; }
-  .tab span { display: none; }
+  .nav-links { order: 3; justify-content: space-between; gap: 0; width: 100%; font-size: 0.9375rem; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
   .footer-inner p:last-child { margin-left: 0; }
 }
@@ -411,7 +350,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 @keyframes rise {
-  from { transform: translateY(56px); }
+  from { transform: translateY(32px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

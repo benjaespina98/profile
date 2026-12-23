@@ -23,7 +23,7 @@
   <meta property="og:title" content="Benjamin Espina | Software Developer" />
   <meta property="og:description" content="Análisis, diseño y desarrollo de soluciones digitales." />
   <meta property="og:url" content="https://benjaminespina.com/es" />
-  <meta property="og:image" content="https://benjaminespina.com/assets/og-es.png?v=6" />
+  <meta property="og:image" content="https://benjaminespina.com/assets/og-es.png?v=7" />
   <meta property="og:image:alt" content="Benjamin Espina. Software claro para procesos reales." />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -31,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Benjamin Espina | Software Developer" />
   <meta name="twitter:description" content="Análisis, diseño y desarrollo de soluciones digitales." />
-  <meta name="twitter:image" content="https://benjaminespina.com/assets/og-es.png?v=6" />
+  <meta name="twitter:image" content="https://benjaminespina.com/assets/og-es.png?v=7" />
   <meta name="twitter:image:alt" content="Benjamin Espina. Software claro para procesos reales." />
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -53,6 +53,7 @@
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Benjamin Espina, volver arriba">Benjamin Espina</a>
       <nav class="nav-links" aria-label="Principal">
+        <a href="#about">Sobre mí</a>
         <a href="#work">Proyectos</a>
         <a href="#experience">Experiencia</a>
         <a href="#contact">Contacto</a>
@@ -62,26 +63,41 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="container hero-text">
-        <h1>Software claro para procesos reales.</h1>
-        <p class="lead">Análisis, diseño y desarrollo de soluciones digitales.</p>
+    <section class="hero container" id="top">
+      <h1>Soy Benjamin Espina, desarrollador de software en Argentina.</h1>
+      <p>Hago software claro para procesos reales. Me ocupo de todo el recorrido: entender qué hace falta, diseñarlo, programarlo y ponerlo en producción.</p>
+      <p>Hoy trabajo en Playa y Sol, donde estoy a cargo del sistema interno de presupuestos. También desarrollo aplicaciones propias, que se pueden ver y usar más abajo.</p>
+      <p class="actions">
+        <a class="button" href="#contact">Contacto</a>
+        <a class="link" href="/cv/CV_Benjamin_Espina_FullStack_ES.pdf" download hreflang="es">Descargar CV</a>
+      </p>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="container block">
+        <h2 id="about-title">Sobre mí</h2>
+        <div class="about-text">
+          <p>Llegué al desarrollo desde el análisis funcional. En URG Urgencias hablaba con usuarios de centros médicos, convertía sus pedidos en requerimientos y probaba cada versión antes de que saliera a producción.</p>
+          <p>De esa etapa me quedó una forma de trabajar: primero entiendo el problema y después escribo código. Lo que me importa es que el resultado resuelva algo concreto y le sirva a la persona que lo usa.</p>
+          <p>Estudio Ingeniería en Sistemas de Información y la Licenciatura en Seguridad Informática en la Universidad Tecnológica Nacional.</p>
+          <dl>
+            <div><dt>Interfaces</dt><dd>React, Next.js, Angular, TypeScript</dd></div>
+            <div><dt>Servidor</dt><dd>Node.js, Express</dd></div>
+            <div><dt>Datos</dt><dd>SQL Server, PostgreSQL, MongoDB</dd></div>
+            <div><dt>Idiomas</dt><dd>Español nativo, inglés B2</dd></div>
+          </dl>
+        </div>
       </div>
-      <nav class="tabs container" aria-label="Ir a un proyecto">
-        <a class="tab" href="#dollartracker" data-project="dollartracker"><strong>Dollar Tracker</strong><span>Mercado argentino</span></a>
-        <a class="tab" href="#dividimos" data-project="dividimos"><strong>dividimos?</strong><span>Gastos compartidos</span></a>
-        <a class="tab" href="#rincones" data-project="rincones"><strong>Rincones</strong><span>Bodega personal</span></a>
-      </nav>
     </section>
 
     <section id="work" aria-labelledby="work-title">
-      <h2 id="work-title" class="section-title container">Proyectos</h2>
-      <article class="project" id="dollartracker" data-project="dollartracker" aria-labelledby="dollartracker-title">
+      <h2 id="work-title" class="container">Proyectos</h2>
+      <article class="project" id="dollartracker" aria-labelledby="dollartracker-title">
         <div class="container project-inner">
           <div class="project-text">
             <h3 id="dollartracker-title">Dollar Tracker</h3>
-            <p class="claim">Seis cotizaciones del dólar en una pantalla.</p>
-            <p>Cotizaciones del dólar, riesgo país y mercados, con histórico y uso sin conexión.</p>
+            <p>Reúne en una pantalla el dólar oficial, blue, MEP, CCL, cripto y tarjeta, además de otras monedas, el riesgo país y los mercados.</p>
+            <p>Guarda el histórico, se puede instalar en el celular y sigue disponible sin conexión.</p>
             <p class="stack">React · TypeScript · Vite</p>
             <p class="actions"><a href="https://dollartracker.vercel.app/" target="_blank" rel="noopener noreferrer" class="button" aria-label="Ver aplicación: Dollar Tracker">Ver aplicación</a>
               <a href="https://github.com/benjaespina98/dollartracker" target="_blank" rel="noopener noreferrer" class="link" aria-label="Código: Dollar Tracker">Código</a></p>
@@ -90,24 +106,24 @@
           <div class="browser">
             <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <img src="/assets/dollartracker-960.webp" srcset="/assets/dollartracker-960.webp 960w, /assets/dollartracker-1920.webp 1920w"
-              sizes="(min-width: 1320px) 1040px, 80vw" width="1280" height="800"
+              sizes="(min-width: 1180px) 560px, (min-width: 900px) 48vw, 80vw" width="1280" height="800"
               alt="Dollar Tracker en computadora: compra, venta y variación del dólar oficial, blue, MEP, CCL, cripto y tarjeta" decoding="async" />
           </div>
           <div class="phone">
             <img src="/assets/dollartracker-phone-390.webp" srcset="/assets/dollartracker-phone-390.webp 390w, /assets/dollartracker-phone-780.webp 780w"
-              sizes="(min-width: 600px) 190px, 260px" width="390" height="844"
+              sizes="(min-width: 900px) 140px, (min-width: 600px) 160px, 240px" width="390" height="844"
               alt="Dollar Tracker en el celular: las mismas cotizaciones en una lista" decoding="async" />
           </div>
         </div>
         </div>
       </article>
 
-      <article class="project" id="dividimos" data-project="dividimos" aria-labelledby="dividimos-title">
+      <article class="project" id="dividimos" aria-labelledby="dividimos-title">
         <div class="container project-inner">
           <div class="project-text">
             <h3 id="dividimos-title">dividimos?</h3>
-            <p class="claim">Tres gastos, dos transferencias, cuentas saldadas.</p>
-            <p>División de gastos grupales y envío del detalle por WhatsApp, sin registro.</p>
+            <p>Para cerrar las cuentas de una salida o un viaje. Se anota quién pagó cada cosa y la aplicación calcula cuánto le toca a cada persona y quién le paga a quién.</p>
+            <p>El detalle se comparte por WhatsApp. No pide registro.</p>
             <p class="stack">Angular · TypeScript</p>
             <p class="actions"><a href="https://dividimos.vercel.app/" target="_blank" rel="noopener noreferrer" class="button" aria-label="Ver aplicación: dividimos?">Ver aplicación</a>
               <a href="https://github.com/benjaespina98/webdomain" target="_blank" rel="noopener noreferrer" class="link" aria-label="Código: dividimos?">Código</a></p>
@@ -115,24 +131,24 @@
         <div class="screens screens-phones">
           <div class="phone">
             <img src="/assets/dividimos-load-390.webp" srcset="/assets/dividimos-load-390.webp 390w, /assets/dividimos-load-780.webp 780w"
-              sizes="270px" width="390" height="844"
+              sizes="240px" width="390" height="844"
               alt="dividimos? en el celular: carga de un gasto y lista con asado, bebidas y nafta" loading="lazy" decoding="async" />
           </div>
           <div class="phone">
             <img src="/assets/dividimos-result-390.webp" srcset="/assets/dividimos-result-390.webp 390w, /assets/dividimos-result-780.webp 780w"
-              sizes="270px" width="390" height="844"
+              sizes="240px" width="390" height="844"
               alt="dividimos? en el celular: resultado con el saldo de cada persona y quién le paga a quién" loading="lazy" decoding="async" />
           </div>
         </div>
         </div>
       </article>
 
-      <article class="project" id="rincones" data-project="rincones" aria-labelledby="rincones-title">
+      <article class="project" id="rincones" aria-labelledby="rincones-title">
         <div class="container project-inner">
           <div class="project-text">
             <h3 id="rincones-title">Rincones</h3>
-            <p class="claim">La bodega completa, botella por botella.</p>
-            <p>Aplicación web para gestionar una colección de vinos, con carga de etiquetas a partir de una foto.</p>
+            <p>Lleva el registro de los vinos que tenés en casa, los que ya tomaste y los que querés probar. Para cargar uno alcanza con una foto de la etiqueta, y un sommelier con inteligencia artificial ayuda a elegir qué abrir.</p>
+            <p>Es mi proyecto más grande: tiene cuentas de usuario, recomendaciones y un panel de administración.</p>
             <p class="stack">React · Node.js · MongoDB</p>
             <p class="actions"><a href="https://rincones.vercel.app" target="_blank" rel="noopener noreferrer" class="button" aria-label="Ver aplicación: Rincones">Ver aplicación</a></p>
           </div>
@@ -140,12 +156,12 @@
           <div class="browser">
             <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <img src="/assets/rincones-960.webp" srcset="/assets/rincones-960.webp 960w, /assets/rincones-1920.webp 1920w"
-              sizes="(min-width: 1320px) 1040px, 80vw" width="1280" height="800"
+              sizes="(min-width: 1180px) 560px, (min-width: 900px) 48vw, 80vw" width="1280" height="800"
               alt="Rincones en computadora: seis vinos en stock con tipo, año, puntaje y cantidad" loading="lazy" decoding="async" />
           </div>
           <div class="phone">
             <img src="/assets/rincones-phone-390.webp" srcset="/assets/rincones-phone-390.webp 390w, /assets/rincones-phone-780.webp 780w"
-              sizes="(min-width: 600px) 190px, 260px" width="390" height="844"
+              sizes="(min-width: 900px) 140px, (min-width: 600px) 160px, 240px" width="390" height="844"
               alt="Rincones en el celular: la misma lista de vinos" loading="lazy" decoding="async" />
           </div>
         </div>
@@ -154,31 +170,28 @@
     </section>
 
     <section id="experience">
-      <div class="container background">
-      <div>
-        <h2 class="section-title">Experiencia</h2>
+      <div class="container block">
+        <h2>Experiencia</h2>
         <ul class="rows">
-          <li><strong>Desarrollador Full Stack</strong><span>Playa y Sol S.A.S.</span><span>2026 - Actualidad</span></li>
-          <li><strong>Analista Funcional Técnico</strong><span>URG Urgencias, Grupo OSDE</span><span>Dic 2023 - Mar 2025</span></li>
+          <li><strong>Desarrollador Full Stack</strong><span>Playa y Sol S.A.S.</span><span>2026 - Actualidad</span><p>Diseño y desarrollo del sistema interno de gestión comercial: presupuestos en Word y PDF, armado de pedidos y consulta de precios y stock. Lo construyo con Next.js, TypeScript y PostgreSQL, y con pruebas automáticas de punta a punta.</p></li>
+          <li><strong>Analista Funcional Técnico</strong><span>URG Urgencias, Grupo OSDE</span><span>Dic 2023 - Mar 2025</span><p>Relevé requerimientos con usuarios de centros médicos y áreas internas, y los documenté para el equipo de desarrollo. Hice pruebas funcionales y consultas en SQL Server, y colaboré en la automatización de avisos por WhatsApp y email.</p></li>
         </ul>
       </div>
-      <div>
-        <h2 class="section-title">Formación</h2>
+      <div class="container block">
+        <h2>Formación</h2>
         <ul class="rows">
           <li><strong>Ingeniería en Sistemas de Información</strong><span>Universidad Tecnológica Nacional</span><span>En curso</span></li>
           <li><strong>Licenciatura en Seguridad Informática</strong><span>Universidad Tecnológica Nacional</span><span>En curso</span></li>
         </ul>
       </div>
-      </div>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
-      <div class="container contact-inner" id="services">
-        <div>
-          <h2 id="contact-title" class="section-title">Contacto</h2>
-          <p class="claim" id="about">Hablemos de tu proyecto.</p>
-        </div>
-        <div class="contact-ways">
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container block" id="services">
+        <h2 id="contact-title">Contacto</h2>
+        <div class="contact">
+          <p class="contact-lead">Hablemos de tu proyecto.</p>
+          <p>Si tenés una idea, un proceso para ordenar o una propuesta de trabajo, escribime por email o por LinkedIn.</p>
           <p class="mail"><a href="mailto:benjaespina98@gmail.com?subject=Contacto%20desde%20el%20portfolio">benjaespina98@gmail.com</a><button class="copy-email" type="button" data-email="benjaespina98@gmail.com" data-copied="Email copiado" data-failed="No se pudo copiar"><span aria-live="polite">Copiar email</span></button></p>
           <p class="actions">
             <a class="button" href="/cv/CV_Benjamin_Espina_FullStack_ES.pdf" download hreflang="es">Descargar CV</a>

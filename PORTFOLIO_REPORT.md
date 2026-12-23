@@ -3,19 +3,18 @@
 Last update: 2026-12-23.
 
 ## Design
-One continuous dark page (`#0c0c0e`) with white text, so it reads as a single product. Sections are told apart by a large title, a rule and space, never by a change of background. The menu stays in view from 600 px up and marks the current section.
+A person's page, not a product's: it opens with who Benjamin is and what they do, then About, Projects, Experience, Education and Contact. Moderate type sizes and more text than decoration.
 
-Colour is a detail: one 4 px rule per project (green Dollar Tracker, violet dividimos?, wine Rincones) in the opening index, above each project, on /links and in the share images. Never as a background. No gradients, shadows or cards.
+One continuous dark page (`#0c0c0e`), neutral, with thin grey rules. The screenshots bring the only colour. Every section uses the same grid: title on the left, content on the right. The menu stays in view from 600 px up and marks the current section.
 
 One typeface, Archivo (Omnibus-Type, SIL Open Font License, copy in `assets/fonts`). Weight and width carry the hierarchy.
 
-Each project has its own composition, set by `screens` in `src/content.mjs`: a browser with a phone, or two phones showing input and result. Below 600 px one phone stands alone.
+Each project shows its real screens, set by `screens` in `src/content.mjs`: a browser with a phone, or two phones showing input and result. Below 600 px one phone stands alone.
 
 Motion is CSS only: a page transition and a small rise of the phones on scroll. It never hides content and respects reduced motion.
 
 ## Copy rules
-Sober and impersonal. No long dashes. "Benjamin" without accent. In the footer "200ok.dev" links to its Instagram; it is never presented as a web domain. No invented figures. `npm run validate` checks the dash, name and link rules. Project headlines describe what the screenshots show: change both together.
-
+First person, sober and professional. Facts come only from the résumés in `cv/` and the project repositories. No long dashes. "Benjamin" without accent. In the footer "200ok.dev" links to its Instagram; it is never presented as a web domain. No invented figures. `npm run validate` checks the dash, name and link rules. 
 ## Screenshots
 Real apps, taken in a browser. dividimos? uses made-up people and amounts. Rincones is the public app with its API answers replaced in the browser by made-up wines: no account and no database involved.
 

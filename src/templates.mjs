@@ -1,7 +1,7 @@
 // HTML templates. Pure functions of (language) so the output is reproducible and committed.
 import { CV, EMAIL, LANGS, NAME, PROJECTS, ROLE, SITE, SOCIAL, TECH, TEXT } from './content.mjs';
 
-const OG_VERSION = 6;
+const OG_VERSION = 7;
 
 /** @param {unknown} value */
 const esc = value =>
@@ -110,13 +110,13 @@ function screens({ screens: { browser, phones } }, alts, eager) {
           <div class="browser">
             <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <img src="/assets/${browser}-960.webp" srcset="/assets/${browser}-960.webp 960w, /assets/${browser}-1920.webp 1920w"
-              sizes="(min-width: 1320px) 1040px, 80vw" width="1280" height="800"
+              sizes="(min-width: 1180px) 560px, (min-width: 900px) 48vw, 80vw" width="1280" height="800"
               alt="${esc(alts[0])}"${loading} decoding="async" />
           </div>`;
   const mobile = phones.map((name, i) => `
           <div class="phone">
             <img src="/assets/${name}-390.webp" srcset="/assets/${name}-390.webp 390w, /assets/${name}-780.webp 780w"
-              sizes="${browser ? '(min-width: 600px) 190px, 260px' : '270px'}" width="390" height="844"
+              sizes="${browser ? '(min-width: 900px) 140px, (min-width: 600px) 160px, 240px' : '240px'}" width="390" height="844"
               alt="${esc(phoneAlts[i])}"${loading} decoding="async" />
           </div>`);
   return `        <div class="screens ${browser ? 'screens-desktop' : 'screens-phones'}">${desktop || ''}${mobile.join('')}
@@ -128,12 +128,11 @@ function projectArticle(project, lang, index) {
   const p = t.projects[project.id];
   const link = (href, text, style) => ext(href, text, ` class="${style}" aria-label="${esc(`${text}: ${project.name}`)}"`);
   const links = [link(project.url, t.work.open, 'button'), project.code && link(project.code, t.work.code, 'link')].filter(Boolean);
-  return `      <article class="project" id="${project.id}" data-project="${project.id}" aria-labelledby="${project.id}-title">
+  return `      <article class="project" id="${project.id}" aria-labelledby="${project.id}-title">
         <div class="container project-inner">
           <div class="project-text">
             <h3 id="${project.id}-title">${esc(project.name)}</h3>
-            <p class="claim">${esc(p.claim)}</p>
-            <p>${esc(p.text)}</p>
+${paragraphs(p.text, 12)}
             <p class="stack">${project.stack}</p>
             <p class="actions">${links.join('\n              ')}</p>
           </div>
@@ -142,7 +141,9 @@ ${screens(project, p.alts, index === 0)}
       </article>`;
 }
 
-const rows = list => list.map(([role, org, when]) => `          <li><strong>${role}</strong><span>${org}</span><span>${when}</span></li>`).join('\n');
+const paragraphs = (list, indent) => list.map(text => `${' '.repeat(indent)}<p>${esc(text)}</p>`).join('\n');
+
+const rows = list => list.map(([role, org, when, text]) => `          <li><strong>${role}</strong><span>${org}</span><span>${when}</span>${text ? `<p>${esc(text)}</p>` : ''}</li>`).join('\n');
 
 const copyButton = t =>
   `<button class="copy-email" type="button" data-email="${EMAIL}" data-copied="${t.contact.copied}" data-failed="${t.contact.copyFailed}"><span aria-live="polite">${t.contact.copy}</span></button>`;
@@ -171,45 +172,53 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="container hero-text">
-        <h1>${esc(t.hero.title)}</h1>
-        <p class="lead">${esc(t.hero.lead)}</p>
+    <section class="hero container" id="top">
+      <h1>${esc(t.hero.title)}</h1>
+${paragraphs(t.hero.paragraphs, 6)}
+      <p class="actions">
+        <a class="button" href="#contact">${t.nav.contact}</a>
+        <a class="link" href="${CV[lang]}" download hreflang="${lang}">${t.contact.cv}</a>
+      </p>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="container block">
+        <h2 id="about-title">${t.about.title}</h2>
+        <div class="about-text">
+${paragraphs(t.about.paragraphs, 10)}
+          <dl>
+${t.about.skills.map(([name, list]) => `            <div><dt>${name}</dt><dd>${list}</dd></div>`).join('\n')}
+          </dl>
+        </div>
       </div>
-      <nav class="tabs container" aria-label="${t.work.index}">
-${PROJECTS.map(p => `        <a class="tab" href="#${p.id}" data-project="${p.id}"><strong>${esc(p.name)}</strong><span>${t.projects[p.id].kicker}</span></a>`).join('\n')}
-      </nav>
     </section>
 
     <section id="work" aria-labelledby="work-title">
-      <h2 id="work-title" class="section-title container">${t.work.title}</h2>
+      <h2 id="work-title" class="container">${t.work.title}</h2>
 ${PROJECTS.map((project, i) => projectArticle(project, lang, i)).join('\n\n')}
     </section>
 
     <section id="experience">
-      <div class="container background">
-      <div>
-        <h2 class="section-title">${t.experience.title}</h2>
+      <div class="container block">
+        <h2>${t.experience.title}</h2>
         <ul class="rows">
 ${rows(t.experience.rows)}
         </ul>
       </div>
-      <div>
-        <h2 class="section-title">${t.education.title}</h2>
+      <div class="container block">
+        <h2>${t.education.title}</h2>
         <ul class="rows">
 ${rows(t.education.rows)}
         </ul>
       </div>
-      </div>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
-      <div class="container contact-inner" id="services">
-        <div>
-          <h2 id="contact-title" class="section-title">${t.contact.title}</h2>
-          <p class="claim" id="about">${esc(t.contact.lead)}</p>
-        </div>
-        <div class="contact-ways">
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container block" id="services">
+        <h2 id="contact-title">${t.contact.title}</h2>
+        <div class="contact">
+          <p class="contact-lead">${esc(t.contact.lead)}</p>
+          <p>${esc(t.contact.text)}</p>
           <p class="mail"><a href="${mailto}">${EMAIL}</a>${copyButton(t)}</p>
           <p class="actions">
             <a class="button" href="${CV[lang]}" download hreflang="${lang}">${t.contact.cv}</a>
@@ -270,7 +279,7 @@ ${cvs.map(([code, label]) => `        <li><a href="${CV[code]}" download hreflan
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">${l.projects}</h2>
       <ul class="links-list">
-${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.projects[p.id].kicker), ` data-project="${p.id}"`)}</li>`).join('\n')}
+${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.projects[p.id].kicker))}</li>`).join('\n')}
       </ul>
     </section>
 

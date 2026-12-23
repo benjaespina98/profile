@@ -1,5 +1,5 @@
 // Every visible text of the site, in both languages. `npm run pages` renders it into /es and /en.
-// Voice: sober and impersonal. No first person, no long dashes.
+// Voice: first person, sober and professional. Only facts from the résumés. No long dashes.
 
 export const SITE = 'https://benjaminespina.com';
 export const EMAIL = 'benjaespina98@gmail.com';
@@ -54,46 +54,71 @@ export const TEXT = {
     toTop: `${NAME}, volver arriba`,
     mainNav: 'Principal',
     language: 'Idioma',
-    nav: { work: 'Proyectos', experience: 'Experiencia', contact: 'Contacto' },
+    nav: { about: 'Sobre mí', work: 'Proyectos', experience: 'Experiencia', contact: 'Contacto' },
     hero: {
-      title: 'Software claro para procesos reales.',
-      lead: 'Análisis, diseño y desarrollo de soluciones digitales.',
+      title: 'Soy Benjamin Espina, desarrollador de software en Argentina.',
+      paragraphs: [
+        'Hago software claro para procesos reales. Me ocupo de todo el recorrido: entender qué hace falta, diseñarlo, programarlo y ponerlo en producción.',
+        'Hoy trabajo en Playa y Sol, donde estoy a cargo del sistema interno de presupuestos. También desarrollo aplicaciones propias, que se pueden ver y usar más abajo.',
+      ],
     },
-    work: { title: 'Proyectos', open: 'Ver aplicación', code: 'Código', index: 'Ir a un proyecto' },
+    about: {
+      title: 'Sobre mí',
+      paragraphs: [
+        'Llegué al desarrollo desde el análisis funcional. En URG Urgencias hablaba con usuarios de centros médicos, convertía sus pedidos en requerimientos y probaba cada versión antes de que saliera a producción.',
+        'De esa etapa me quedó una forma de trabajar: primero entiendo el problema y después escribo código. Lo que me importa es que el resultado resuelva algo concreto y le sirva a la persona que lo usa.',
+        'Estudio Ingeniería en Sistemas de Información y la Licenciatura en Seguridad Informática en la Universidad Tecnológica Nacional.',
+      ],
+      skills: [
+        ['Interfaces', 'React, Next.js, Angular, TypeScript'],
+        ['Servidor', 'Node.js, Express'],
+        ['Datos', 'SQL Server, PostgreSQL, MongoDB'],
+        ['Idiomas', 'Español nativo, inglés B2'],
+      ],
+    },
+    work: { title: 'Proyectos', open: 'Ver aplicación', code: 'Código' },
     projects: {
       rincones: {
         kicker: 'Bodega personal',
-        claim: 'La bodega completa, botella por botella.',
         alts: [
           'Rincones en computadora: seis vinos en stock con tipo, año, puntaje y cantidad',
           'Rincones en el celular: la misma lista de vinos',
         ],
-        text: 'Aplicación web para gestionar una colección de vinos, con carga de etiquetas a partir de una foto.',
+        text: [
+          'Lleva el registro de los vinos que tenés en casa, los que ya tomaste y los que querés probar. Para cargar uno alcanza con una foto de la etiqueta, y un sommelier con inteligencia artificial ayuda a elegir qué abrir.',
+          'Es mi proyecto más grande: tiene cuentas de usuario, recomendaciones y un panel de administración.',
+        ],
       },
       dollartracker: {
         kicker: 'Mercado argentino',
-        claim: 'Seis cotizaciones del dólar en una pantalla.',
         alts: [
           'Dollar Tracker en computadora: compra, venta y variación del dólar oficial, blue, MEP, CCL, cripto y tarjeta',
           'Dollar Tracker en el celular: las mismas cotizaciones en una lista',
         ],
-        text: 'Cotizaciones del dólar, riesgo país y mercados, con histórico y uso sin conexión.',
+        text: [
+          'Reúne en una pantalla el dólar oficial, blue, MEP, CCL, cripto y tarjeta, además de otras monedas, el riesgo país y los mercados.',
+          'Guarda el histórico, se puede instalar en el celular y sigue disponible sin conexión.',
+        ],
       },
       dividimos: {
         kicker: 'Gastos compartidos',
-        claim: 'Tres gastos, dos transferencias, cuentas saldadas.',
         alts: [
           'dividimos? en el celular: carga de un gasto y lista con asado, bebidas y nafta',
           'dividimos? en el celular: resultado con el saldo de cada persona y quién le paga a quién',
         ],
-        text: 'División de gastos grupales y envío del detalle por WhatsApp, sin registro.',
+        text: [
+          'Para cerrar las cuentas de una salida o un viaje. Se anota quién pagó cada cosa y la aplicación calcula cuánto le toca a cada persona y quién le paga a quién.',
+          'El detalle se comparte por WhatsApp. No pide registro.',
+        ],
       },
     },
     experience: {
       title: 'Experiencia',
       rows: [
-        ['Desarrollador Full Stack', 'Playa y Sol S.A.S.', '2026 - Actualidad'],
-        ['Analista Funcional Técnico', 'URG Urgencias, Grupo OSDE', 'Dic 2023 - Mar 2025'],
+        ['Desarrollador Full Stack', 'Playa y Sol S.A.S.', '2026 - Actualidad',
+          'Diseño y desarrollo del sistema interno de gestión comercial: presupuestos en Word y PDF, armado de pedidos y consulta de precios y stock. Lo construyo con Next.js, TypeScript y PostgreSQL, y con pruebas automáticas de punta a punta.'],
+        ['Analista Funcional Técnico', 'URG Urgencias, Grupo OSDE', 'Dic 2023 - Mar 2025',
+          'Relevé requerimientos con usuarios de centros médicos y áreas internas, y los documenté para el equipo de desarrollo. Hice pruebas funcionales y consultas en SQL Server, y colaboré en la automatización de avisos por WhatsApp y email.'],
       ],
     },
     education: {
@@ -106,6 +131,7 @@ export const TEXT = {
     contact: {
       title: 'Contacto',
       lead: 'Hablemos de tu proyecto.',
+      text: 'Si tenés una idea, un proceso para ordenar o una propuesta de trabajo, escribime por email o por LinkedIn.',
       subject: 'Contacto desde el portfolio',
       copy: 'Copiar email',
       copied: 'Email copiado',
@@ -135,46 +161,71 @@ export const TEXT = {
     toTop: `${NAME}, back to top`,
     mainNav: 'Main',
     language: 'Language',
-    nav: { work: 'Projects', experience: 'Experience', contact: 'Contact' },
+    nav: { about: 'About', work: 'Projects', experience: 'Experience', contact: 'Contact' },
     hero: {
-      title: 'Clear software for real processes.',
-      lead: 'Analysis, design and development of digital solutions.',
+      title: 'I\'m Benjamin Espina, a software developer in Argentina.',
+      paragraphs: [
+        'I build clear software for real processes. I take care of the whole path: understanding what is needed, designing it, coding it and putting it into production.',
+        'I currently work at Playa y Sol, where I am in charge of the internal quoting system. I also build my own apps, which you can see and use further down.',
+      ],
     },
-    work: { title: 'Projects', open: 'View app', code: 'Source code', index: 'Jump to a project' },
+    about: {
+      title: 'About me',
+      paragraphs: [
+        'I came to development from functional analysis. At URG Urgencias I talked with users at medical centers, turned their requests into requirements and tested each version before it went to production.',
+        'That stage left me with a way of working: first I understand the problem, then I write code. What matters to me is that the result solves something specific and is useful to the person who uses it.',
+        'I study Information Systems Engineering and a degree in Information Security at Universidad Tecnológica Nacional.',
+      ],
+      skills: [
+        ['Interfaces', 'React, Next.js, Angular, TypeScript'],
+        ['Server', 'Node.js, Express'],
+        ['Data', 'SQL Server, PostgreSQL, MongoDB'],
+        ['Languages', 'Native Spanish, B2 English'],
+      ],
+    },
+    work: { title: 'Projects', open: 'View app', code: 'Source code' },
     projects: {
       rincones: {
         kicker: 'Personal wine cellar',
-        claim: 'The whole cellar, bottle by bottle.',
         alts: [
           'Rincones on desktop: six wines in stock with type, year, rating and quantity',
           'Rincones on a phone: the same list of wines',
         ],
-        text: 'Web app to manage a wine collection, with label entry from a photo.',
+        text: [
+          'It keeps track of the wines you have at home, the ones you already drank and the ones you want to try. A photo of the label is enough to add one, and an AI sommelier helps you choose what to open.',
+          'It is my largest project: it has user accounts, recommendations and an admin panel.',
+        ],
       },
       dollartracker: {
         kicker: 'Argentine market',
-        claim: 'Six dollar rates on one screen.',
         alts: [
           'Dollar Tracker on desktop: buy, sell and daily change for six Argentine dollar rates',
           'Dollar Tracker on a phone: the same rates as a list',
         ],
-        text: 'Dollar rates, country risk and market data, with history and offline use.',
+        text: [
+          'It brings together on one screen the six dollar rates used in Argentina, plus other currencies, country risk and market data.',
+          'It keeps the history, can be installed on a phone and stays available offline.',
+        ],
       },
       dividimos: {
         kicker: 'Shared expenses',
-        claim: 'Three expenses, two transfers, all settled.',
         alts: [
           'dividimos? on a phone: adding an expense above the list of three expenses',
           'dividimos? on a phone: each person\'s balance and who pays whom',
         ],
-        text: 'Group expense splitting with the breakdown shared over WhatsApp, no sign-up.',
+        text: [
+          'For settling up after a night out or a trip. You note who paid for what, and the app works out each person\'s share and who pays whom.',
+          'The breakdown is shared over WhatsApp. No sign-up needed.',
+        ],
       },
     },
     experience: {
       title: 'Experience',
       rows: [
-        ['Full Stack Developer', 'Playa y Sol S.A.S.', '2026 - Present'],
-        ['Technical Functional Analyst', 'URG Urgencias, Grupo OSDE', 'Dec 2023 - Mar 2025'],
+        ['Full Stack Developer', 'Playa y Sol S.A.S.', '2026 - Present',
+          'I design and develop the internal sales management system: quotes in Word and PDF, order building, and price and stock lookup. I build it with Next.js, TypeScript and PostgreSQL, with automated end-to-end tests.'],
+        ['Technical Functional Analyst', 'URG Urgencias, Grupo OSDE', 'Dec 2023 - Mar 2025',
+          'I gathered requirements from medical center users and internal teams, and documented them for the development team. I ran functional tests and SQL Server queries, and helped automate WhatsApp and email notices.'],
       ],
     },
     education: {
@@ -187,6 +238,7 @@ export const TEXT = {
     contact: {
       title: 'Contact',
       lead: 'Let\'s talk about your project.',
+      text: 'If you have an idea, a process to put in order or a job offer, write to me by email or on LinkedIn.',
       subject: 'Contact from your portfolio',
       copy: 'Copy email',
       copied: 'Email copied',
