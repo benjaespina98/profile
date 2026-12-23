@@ -145,7 +145,7 @@ function projectArticle(project, lang, index) {
         <div class="project-text">
           <p class="kicker">${esc(own.kicker)}</p>
           <h3 id="${id}-title">${esc(name)}</h3>
-${own.text.map(text => `          <p>${esc(text)}</p>`).join('\n')}
+          <p>${esc(own.text)}</p>
           <p class="stack">${stack.map(esc).join(' · ')}</p>
           <p class="actions">
             ${link(url, t.open, 'button')}${code ? `\n            ${link(code, t.code, 'link')}` : ''}
@@ -195,7 +195,6 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
       <h1>${NAME}</h1>
       <p class="role">${esc(t.hero.role)}</p>
       <div class="summary" id="about">
-        <p class="tagline">${esc(t.hero.title)}</p>
         <p>${esc(t.hero.text)}</p>
       </div>
       <p class="actions">

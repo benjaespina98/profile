@@ -14,7 +14,7 @@ Every project uses the same layout (text, desktop screen, phone screen) and come
 Motion is limited to a page transition and hover feedback, and respects reduced motion.
 
 ## Copy rules
-Sober, professional and impersonal; only the contact invitation speaks to the reader. Facts come only from the résumés in `cv/` and the project repositories. No long dashes. "Benjamin" without accent. In the footer "200ok.dev" links to its Instagram; it is never presented as a web domain. No invented figures. `npm run validate` checks the dash, name and link rules. 
+Sober, professional and brief. First person only in the introduction and the contact invitation. Facts come only from the résumés in `cv/` and the project repositories. No long dashes. "Benjamin" without accent. In the footer "200ok.dev" links to its Instagram; it is never presented as a web domain. No invented figures. `npm run validate` checks the dash, name and link rules. 
 ## Screenshots
 Real apps, taken in a browser. dividimos? uses made-up people and amounts. Rincones is the public app with its API answers replaced in the browser by made-up wines: no account and no database involved.
 

@@ -1,5 +1,5 @@
 // Every visible text of the site except the projects (projects.mjs), in both languages. `npm run pages` renders it into /es and /en.
-// Voice: sober, professional and impersonal. Only facts from the résumés. No long dashes.
+// Voice: sober and professional; first person only in the introduction. Only facts from the résumés. No long dashes.
 
 export const SITE = 'https://benjaminespina.com';
 export const EMAIL = 'benjaespina98@gmail.com';
@@ -36,8 +36,7 @@ export const TEXT = {
     nav: { work: 'Proyectos', experience: 'Experiencia', contact: 'Contacto' },
     hero: {
       role: 'Desarrollador de software full stack',
-      title: 'Software claro para procesos reales.',
-      text: 'Análisis, diseño y desarrollo de soluciones digitales, desde el relevamiento de requerimientos hasta la puesta en producción. Formación en análisis funcional y experiencia en sistemas de gestión, aplicaciones web y bases de datos.',
+      text: 'Desarrollo soluciones digitales para procesos reales, desde el análisis hasta la puesta en producción.',
     },
     work: { title: 'Proyectos', open: 'Ver aplicación', code: 'Código' },
     experience: {
@@ -102,8 +101,7 @@ export const TEXT = {
     nav: { work: 'Projects', experience: 'Experience', contact: 'Contact' },
     hero: {
       role: 'Full stack software developer',
-      title: 'Clear software for real processes.',
-      text: 'Analysis, design and development of digital solutions, from gathering requirements to production. Background in functional analysis and experience in management systems, web applications and databases.',
+      text: 'I develop digital solutions for real processes, from analysis to production.',
     },
     work: { title: 'Projects', open: 'View app', code: 'Source code' },
     experience: {

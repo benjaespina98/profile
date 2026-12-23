@@ -188,8 +188,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---- Intro ---- */
 .hero { padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3.5rem, 7vw, 5.5rem); }
 .role { margin-top: 0.5rem; color: var(--text-2); font-size: 1.25rem; }
-.summary { max-width: 44rem; margin-top: 2rem; color: var(--text-2); }
-.tagline { margin-bottom: 0.5rem; color: var(--text); font-size: 1.25rem; font-weight: 600; }
+.summary { max-width: 36rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.5; }
 .hero .actions { margin-top: 2rem; }
 
 /* ---- Sections: one rule and one title each ---- */
