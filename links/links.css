@@ -1,78 +1,57 @@
-/* /es/links and /en/links: one quiet column on top of styles.css */
+/* /es/links and /en/links: one column of rows on top of styles.css */
 .links-wrap {
   width: 100%;
-  max-width: 30rem;
+  max-width: 34rem;
   margin-inline: auto;
-  padding: 1.25rem var(--gutter) 3rem;
+  padding: 0.75rem var(--gutter) 2.5rem;
 }
 
-.links-top {
-  display: flex;
-  justify-content: space-between;
-}
+.links-top { display: flex; justify-content: flex-end; }
 
 .links-top a {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
-  font-size: 0.9375rem;
 }
 
-.links-header {
-  margin-block: 3rem;
-  text-align: center;
-}
+.links-header { margin-block: 2.5rem 2rem; }
+.links-header h1 { font-size: clamp(2.25rem, 9vw, 3rem); }
+.links-header p { margin-top: 0.5rem; color: var(--ink-2); }
 
-.links-header img {
-  width: 96px;
-  height: 96px;
-  margin-inline: auto;
-  border-radius: 50%;
-  object-fit: cover;
-}
+.links-wrap section { margin-top: 2.75rem; }
+.links-wrap h2 { margin-bottom: 0.75rem; }
 
-.links-header h1 {
-  margin-block: 1.25rem 0.25rem;
-  font-size: 2rem;
-}
-
-.links-wrap section { margin-top: 3rem; }
-
-.links-wrap h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.5rem;
-}
-
-.links-list li + li { border-top: 1px solid var(--line); }
+.links-list li { border-top: 1px solid var(--line); }
 
 .links-list a {
-  display: block;
-  min-height: 44px;
-  padding-block: 0.9rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 60px;
+  padding-block: 0.75rem;
+  line-height: 1.35;
   text-decoration: none;
 }
 
 .links-list a:hover strong {
   text-decoration: underline;
-  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }
 
-.links-list strong {
-  display: block;
-  color: var(--text);
-  font-weight: 500;
-}
+.links-list span { color: var(--ink-2); font-size: 0.9375rem; overflow-wrap: anywhere; }
 
-.links-list span {
-  display: block;
-  font-size: 0.9375rem;
-  overflow-wrap: anywhere;
-}
+/* Projects keep the colour they have on the home page */
+.links-list li:has(.swatch) { border: 0; }
+.links-list .swatch { padding-inline: 1.25rem; background: var(--field); }
+.links-list .swatch span { color: inherit; }
 
-.links-list .text-button { padding: 0; }
+.with-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding-bottom: 0; }
+.links-list .with-copy a { flex: 1 0 auto; }
+.with-copy .copy-email { margin-block: 0.375rem; }
+.links-list .copy-email span { color: inherit; }
 
-.links-footer {
-  margin-top: 4rem;
-  font-size: 0.875rem;
-  text-align: center;
-}
+.links-footer { margin-top: 3rem; color: var(--ink-2); font-size: 0.9375rem; }
+.links-footer a { display: inline-block; padding-block: 0.7rem; }

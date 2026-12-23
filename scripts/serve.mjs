@@ -1,4 +1,4 @@
-// Local preview that applies the redirects in vercel.json, so "/" behaves like production.
+// Local preview that applies the redirects and headers in vercel.json, so it behaves like production.
 import { createReadStream, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, sep } from 'node:path';
@@ -33,6 +33,16 @@ export function resolveRedirect(url, headers = {}) {
   return rule ? { status: rule.permanent ? 308 : 307, location: rule.destination + url.search } : null;
 }
 
+/**
+ * Headers configured for a path. Later rules win, as in production.
+ * @param {string} pathname
+ * @returns {Record<string, string>}
+ */
+export function resolveHeaders(pathname) {
+  const rules = config.headers.filter(rule => new RegExp(`^${rule.source}$`).test(pathname));
+  return Object.fromEntries(rules.flatMap(rule => rule.headers.map(({ key, value }) => [key, value])));
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT) || 4173;
   createServer((req, res) => {
@@ -50,8 +60,9 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
         return false;
       }
     });
-    if (!inside || hidden || !file) return res.writeHead(404).end('Not found');
-    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
-    createReadStream(file).pipe(res);
+    const found = inside && !hidden && file;
+    const served = found || join(ROOT, '404.html');
+    res.writeHead(found ? 200 : 404, { ...resolveHeaders(url.pathname), 'Content-Type': TYPES[extname(served)] ?? 'application/octet-stream' });
+    createReadStream(served).pipe(res);
   }).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`));
 }

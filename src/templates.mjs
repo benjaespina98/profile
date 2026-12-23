@@ -1,7 +1,7 @@
 // HTML templates. Pure functions of (language) so the output is reproducible and committed.
 import { CV, EMAIL, LANGS, NAME, PROJECTS, ROLE, SITE, SOCIAL, TECH, TEXT } from './content.mjs';
 
-const OG_VERSION = 3;
+const OG_VERSION = 4;
 
 /** @param {unknown} value */
 const esc = value =>
@@ -17,7 +17,17 @@ const brandLine = lang => TEXT[lang].footer.brand.replace('200ok.dev', ext(SOCIA
 const path = (lang, page) => (page === 'links' ? `/${lang}/links` : `/${lang}`);
 const other = lang => (lang === 'es' ? 'en' : 'es');
 
-function head({ lang, page, title, description, structuredData = '', preload = '' }) {
+const ICONS = `  <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/assets/site.webmanifest" />`;
+
+const STYLES = `  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-wdth-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />`;
+
+function head({ lang, page, title, description, structuredData = '', extra = '' }) {
   const t = TEXT[lang];
   const url = SITE + path(lang, page);
   const image = `${SITE}/assets/og-${lang}.png?v=${OG_VERSION}`;
@@ -30,7 +40,7 @@ function head({ lang, page, title, description, structuredData = '', preload = '
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="${NAME}" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#fafaf8" />
+  <meta name="theme-color" content="#ffffff" />
 
   <link rel="canonical" href="${url}" />
 ${LANGS.map(l => `  <link rel="alternate" hreflang="${l}" href="${SITE + path(l, page)}" />`).join('\n')}
@@ -54,16 +64,8 @@ ${LANGS.map(l => `  <link rel="alternate" hreflang="${l}" href="${SITE + path(l,
   <meta name="twitter:image" content="${image}" />
   <meta name="twitter:image:alt" content="${esc(t.ogAlt)}" />
 
-  <link rel="icon" href="/assets/favicon.ico" sizes="any" />
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-  <link rel="manifest" href="/assets/site.webmanifest" />
-
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin-wght-normal.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin />${preload}
-  <link rel="stylesheet" href="/styles.css" />
+${ICONS}
+${STYLES}${extra}
   ${structuredData}
 </head>`;
 }
@@ -98,44 +100,52 @@ const languageLink = (lang, page) => {
 };
 
 const analytics = `  <!-- Vercel Web Analytics -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>`;
 
-function shots(project, lang, first) {
-  const t = TEXT[lang];
-  const lazy = first ? '' : ' loading="lazy"';
-  return `        <div class="shots">
+/** Real screens of the app. The first alt describes the browser when there is one, then each phone. */
+function screens({ screens: { browser, phones } }, alts, eager) {
+  const loading = eager ? '' : ' loading="lazy"';
+  const phoneAlts = browser ? alts.slice(1) : alts;
+  const desktop = browser && `
           <div class="browser">
             <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="/assets/${project.id}-1280.webp"
-              srcset="/assets/${project.id}-600.webp 600w, /assets/${project.id}-1280.webp 1280w"
-              sizes="(min-width: 1080px) 560px, 90vw" width="1280" height="800"
-              alt="${esc(`${project.name} ${t.work.desktop}`)}"${lazy} decoding="async" />
-          </div>
+            <img src="/assets/${browser}-960.webp" srcset="/assets/${browser}-960.webp 960w, /assets/${browser}-1920.webp 1920w"
+              sizes="(min-width: 1320px) 1040px, 80vw" width="1280" height="800"
+              alt="${esc(alts[0])}"${loading} decoding="async" />
+          </div>`;
+  const mobile = phones.map((name, i) => `
           <div class="phone">
-            <img src="/assets/${project.id}-phone.webp" width="390" height="844" alt="${esc(`${project.name} ${t.work.phone}`)}"${lazy} decoding="async" />
-          </div>
+            <img src="/assets/${name}-390.webp" srcset="/assets/${name}-390.webp 390w, /assets/${name}-780.webp 780w"
+              sizes="${browser ? '(min-width: 600px) 190px, 260px' : '270px'}" width="390" height="844"
+              alt="${esc(phoneAlts[i])}"${loading} decoding="async" />
+          </div>`);
+  return `        <div class="screens ${browser ? 'screens-desktop' : 'screens-phones'}">${desktop || ''}${mobile.join('')}
         </div>`;
 }
 
 function projectArticle(project, lang, index) {
   const t = TEXT[lang];
   const p = t.projects[project.id];
-  const link = (href, text) => ext(href, text, ` aria-label="${esc(`${text}: ${project.name}`)}"`);
-  const links = [project.url && link(project.url, t.work.open), project.code && link(project.code, t.work.code)].filter(Boolean);
-  return `      <article class="room" id="${project.id}" aria-labelledby="${project.id}-title">
-        <div class="container room-inner">
-        <div class="room-text">
-          <p class="kicker">${p.kicker}</p>
-          <h3 id="${project.id}-title">${esc(project.name)}</h3>
-          <p>${esc(p.text)}</p>
-          <p class="stack">${project.stack}</p>
-          <p class="link-row">${links.join(' ')}</p>
-        </div>
-${shots(project, lang, index === 0)}
+  const link = (href, text, style) => ext(href, text, ` class="${style}" aria-label="${esc(`${text}: ${project.name}`)}"`);
+  const links = [link(project.url, t.work.open, 'button'), project.code && link(project.code, t.work.code, 'link')].filter(Boolean);
+  return `      <article class="project" id="${project.id}" aria-labelledby="${project.id}-title">
+        <div class="container project-inner">
+          <div class="project-text">
+            <h3 id="${project.id}-title">${esc(project.name)}</h3>
+            <p class="claim">${esc(p.claim)}</p>
+            <p>${esc(p.text)}</p>
+            <p class="stack">${project.stack}</p>
+            <p class="actions">${links.join('\n              ')}</p>
+          </div>
+${screens(project, p.alts, index === 0)}
         </div>
       </article>`;
 }
+
+const rows = list => list.map(([role, org, when]) => `          <li><strong>${role}</strong><span>${org}</span><span>${when}</span></li>`).join('\n');
+
+const copyButton = t =>
+  `<button class="copy-email" type="button" data-email="${EMAIL}" data-copied="${t.contact.copied}" data-failed="${t.contact.copyFailed}"><span aria-live="polite">${t.contact.copy}</span></button>`;
 
 export function homePage(lang) {
   const t = TEXT[lang];
@@ -161,10 +171,14 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
   </header>
 
   <main id="main">
-    <section class="hero container" id="top">
-      <p class="kicker" lang="en">${ROLE}</p>
-      <h1>${esc(t.hero.title)}</h1>
-      <p class="lead">${esc(t.hero.lead)}</p>
+    <section class="hero" id="top">
+      <div class="container hero-text">
+        <h1>${esc(t.hero.title)}</h1>
+        <p class="lead">${esc(t.hero.lead)}</p>
+      </div>
+      <nav class="tabs" aria-label="${t.work.index}">
+${PROJECTS.map(p => `        <a class="tab" href="#${p.id}" data-project="${p.id}"><strong>${esc(p.name)}</strong><span>${t.projects[p.id].kicker}</span></a>`).join('\n')}
+      </nav>
     </section>
 
     <section id="work" aria-labelledby="work-title">
@@ -172,31 +186,41 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
 ${PROJECTS.map((project, i) => projectArticle(project, lang, i)).join('\n\n')}
     </section>
 
-    <section id="experience" class="container block" aria-labelledby="experience-title">
-      <h2 id="experience-title" class="label">${t.experience.title}</h2>
-      <ul>
-${t.experience.rows.map(([role, org, when]) => `        <li class="row"><strong>${role}</strong><span>${org}</span><span class="when">${when}</span></li>`).join('\n')}
-      </ul>
+    <section id="experience" class="container background">
+      <div>
+        <h2>${t.experience.title}</h2>
+        <ul class="rows">
+${rows(t.experience.rows)}
+        </ul>
+      </div>
+      <div>
+        <h2>${t.education.title}</h2>
+        <ul class="rows">
+${rows(t.education.rows)}
+        </ul>
+      </div>
     </section>
 
-    <section id="contact" class="container block" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="label">${t.contact.title}</h2>
-      <div id="services">
-        <p class="statement" id="about">${esc(t.contact.lead)}</p>
-        <p class="link-row"><a href="${mailto}">${EMAIL}</a></p>
-        <p class="link-row">
-          <a href="${CV[lang]}" download hreflang="${lang}">${t.contact.cv}</a>
-          ${ext(SOCIAL.linkedin, 'LinkedIn')}
-          ${ext(SOCIAL.github, 'GitHub')}
-        </p>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner" id="services">
+        <h2 id="contact-title"><span class="visually-hidden">${t.contact.title}. </span><span id="about">${esc(t.contact.lead)}</span></h2>
+        <div class="contact-ways">
+          <p class="mail"><a href="${mailto}">${EMAIL}</a>${copyButton(t)}</p>
+          <p class="actions">
+            <a class="button" href="${CV[lang]}" download hreflang="${lang}">${t.contact.cv}</a>
+            ${ext(SOCIAL.linkedin, 'LinkedIn', ' class="link"')}
+            ${ext(SOCIAL.github, 'GitHub', ' class="link"')}
+          </p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 ${NAME} · ${brandLine(lang)}</p>
-      <p class="link-row"><a href="${path(lang, 'links')}">${t.footer.links}</a></p>
+      <p>© 2026 ${NAME}</p>
+      <p>${brandLine(lang)}</p>
+      <p><a href="${path(lang, 'links')}">${t.footer.links}</a></p>
     </div>
   </footer>
 
@@ -217,13 +241,12 @@ export function linksPage(lang) {
   return `<!DOCTYPE html>
 <html lang="${lang}">
 
-${head({ lang, page: 'links', title: l.title, description: l.description, preload: '\n  <link rel="stylesheet" href="/links/links.css" />' })}
+${head({ lang, page: 'links', title: l.title, description: l.description, extra: '\n  <link rel="stylesheet" href="/links/links.css" />' })}
 
 <body class="links-page">
   <a class="skip-link" href="#main">${t.skip}</a>
   <main class="links-wrap" id="main">
     <div class="links-top">
-      <a href="${path(lang, 'home')}">${l.portfolio}</a>
       ${languageLink(lang, 'links')}
     </div>
 
@@ -242,15 +265,14 @@ ${cvs.map(([code, label]) => `        <li><a href="${CV[code]}" download hreflan
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">${l.projects}</h2>
       <ul class="links-list">
-${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.projects[p.id].kicker))}</li>`).join('\n')}
+${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.projects[p.id].kicker), ` class="swatch" data-project="${p.id}"`)}</li>`).join('\n')}
       </ul>
     </section>
 
     <section aria-labelledby="contact-title">
       <h2 id="contact-title">${l.contact}</h2>
       <ul class="links-list">
-        <li><a href="mailto:${EMAIL}">${item('Email', EMAIL)}</a></li>
-        <li><button class="text-button btn-copy-email" type="button" data-email="${EMAIL}" data-copied="${t.contact.copied}">${t.contact.copy}</button></li>
+        <li class="with-copy"><a href="mailto:${EMAIL}">${item('Email', EMAIL)}</a>${copyButton(t)}</li>
         <li>${ext(SOCIAL.linkedin, item('LinkedIn'))}</li>
         <li>${ext(SOCIAL.github, item('GitHub'))}</li>
         <li>${ext(SOCIAL.instagram, item('Instagram', '@benjaespina_'))}</li>
@@ -262,9 +284,43 @@ ${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.
     </footer>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/js/links.js"></script>
+  <script type="module" src="/js/main.js"></script>
 ${analytics}
+</body>
+
+</html>
+`;
+}
+
+/** Served by Vercel for unknown addresses. The language is unknown there, so it answers in both. */
+export function notFoundPage() {
+  return `<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>404 | ${NAME}</title>
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#ffffff" />
+
+${ICONS}
+
+${STYLES}
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner"><a class="brand" href="/">${NAME}</a></div>
+  </header>
+  <main class="container not-found">
+${LANGS.map((lang, i) => `    <section lang="${lang}">
+      <${i ? 'h2' : 'h1'} class="claim">${TEXT[lang].notFound.title}</${i ? 'h2' : 'h1'}>
+      <p>${TEXT[lang].notFound.text}</p>
+      <p class="actions"><a class="button" href="${path(lang, 'home')}">${TEXT[lang].notFound.home}</a></p>
+    </section>`).join('\n')}
+  </main>
 </body>
 
 </html>

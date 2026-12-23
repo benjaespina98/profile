@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Benjamin Espina" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#fafaf8" />
+  <meta name="theme-color" content="#ffffff" />
 
   <link rel="canonical" href="https://benjaminespina.com/es/links" />
   <link rel="alternate" hreflang="es" href="https://benjaminespina.com/es/links" />
@@ -23,7 +23,7 @@
   <meta property="og:title" content="Benjamin Espina | Enlaces" />
   <meta property="og:description" content="Portfolio, CV, proyectos y contacto." />
   <meta property="og:url" content="https://benjaminespina.com/es/links" />
-  <meta property="og:image" content="https://benjaminespina.com/assets/og-es.png?v=3" />
+  <meta property="og:image" content="https://benjaminespina.com/assets/og-es.png?v=4" />
   <meta property="og:image:alt" content="Benjamin Espina. Software claro para procesos reales." />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -31,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Benjamin Espina | Enlaces" />
   <meta name="twitter:description" content="Portfolio, CV, proyectos y contacto." />
-  <meta name="twitter:image" content="https://benjaminespina.com/assets/og-es.png?v=3" />
+  <meta name="twitter:image" content="https://benjaminespina.com/assets/og-es.png?v=4" />
   <meta name="twitter:image:alt" content="Benjamin Espina. Software claro para procesos reales." />
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -40,11 +40,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/assets/site.webmanifest" />
-
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin-wght-normal.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="/links/links.css" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-wdth-normal.woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/links/links.css" />
   
 </head>
 
@@ -52,7 +50,6 @@
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <main class="links-wrap" id="main">
     <div class="links-top">
-      <a href="/es">Portfolio</a>
       <a class="lang-link" href="/en/links" hreflang="en" lang="en" data-set-lang="en">EN</a>
     </div>
 
@@ -72,17 +69,16 @@
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">Proyectos</h2>
       <ul class="links-list">
-        <li><a href="https://dollartracker.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>Dollar Tracker</strong><span>Mercado argentino</span></a></li>
-        <li><a href="https://dividimos.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>dividimos?</strong><span>Gastos compartidos</span></a></li>
-        <li><a href="https://rincones.vercel.app" target="_blank" rel="noopener noreferrer"><strong>Rincones</strong><span>Bodega personal</span></a></li>
+        <li><a href="https://dollartracker.vercel.app/" target="_blank" rel="noopener noreferrer" class="swatch" data-project="dollartracker"><strong>Dollar Tracker</strong><span>Mercado argentino</span></a></li>
+        <li><a href="https://dividimos.vercel.app/" target="_blank" rel="noopener noreferrer" class="swatch" data-project="dividimos"><strong>dividimos?</strong><span>Gastos compartidos</span></a></li>
+        <li><a href="https://rincones.vercel.app" target="_blank" rel="noopener noreferrer" class="swatch" data-project="rincones"><strong>Rincones</strong><span>Bodega personal</span></a></li>
       </ul>
     </section>
 
     <section aria-labelledby="contact-title">
       <h2 id="contact-title">Contacto</h2>
       <ul class="links-list">
-        <li><a href="mailto:benjaespina98@gmail.com"><strong>Email</strong><span>benjaespina98@gmail.com</span></a></li>
-        <li><button class="text-button btn-copy-email" type="button" data-email="benjaespina98@gmail.com" data-copied="Email copiado">Copiar email</button></li>
+        <li class="with-copy"><a href="mailto:benjaespina98@gmail.com"><strong>Email</strong><span>benjaespina98@gmail.com</span></a><button class="copy-email" type="button" data-email="benjaespina98@gmail.com" data-copied="Email copiado" data-failed="No se pudo copiar"><span aria-live="polite">Copiar email</span></button></li>
         <li><a href="https://www.linkedin.com/in/benjamin-espina/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a></li>
         <li><a href="https://github.com/benjaespina98/" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong></a></li>
         <li><a href="https://www.instagram.com/benjaespina_/" target="_blank" rel="noopener noreferrer"><strong>Instagram</strong><span>@benjaespina_</span></a></li>
@@ -94,10 +90,8 @@
     </footer>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/js/links.js"></script>
+  <script type="module" src="/js/main.js"></script>
   <!-- Vercel Web Analytics -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 
