@@ -1,7 +1,7 @@
 // HTML templates. Pure functions of (language) so the output is reproducible and committed.
 import { CV, EMAIL, LANGS, NAME, PROJECTS, ROLE, SITE, SOCIAL, TECH, TEXT } from './content.mjs';
 
-const OG_VERSION = 9;
+const OG_VERSION = 10;
 
 /** @param {unknown} value */
 const esc = value =>
@@ -87,6 +87,15 @@ function structuredData(lang) {
         knowsAbout: TECH,
         sameAs: [SOCIAL.linkedin, SOCIAL.github],
       },
+      {
+        '@type': 'Organization',
+        '@id': `${SITE}/#studio`,
+        name: '200 OK',
+        alternateName: '200ok.dev',
+        logo: `${SITE}/assets/brand/200ok-mark-256.png`,
+        founder: { '@id': `${SITE}/#person` },
+        sameAs: [SOCIAL.instagram],
+      },
     ],
   };
   return `\n  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -104,12 +113,14 @@ const analytics = `  <!-- Vercel Web Analytics -->
 function shots(project, lang, first) {
   const t = TEXT[lang];
   const lazy = first ? '' : ' loading="lazy"';
+  const large = project.featured ? `, /assets/${project.id}-1920.webp 1920w` : '';
+  const sizes = project.featured ? '(min-width: 1080px) 860px, 80vw' : '(min-width: 1080px) 560px, 90vw';
   return `        <div class="shots">
           <div class="browser">
-            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i>${project.domain ? `<span>${project.domain}</span>` : ''}</div>
             <img src="/assets/${project.id}-1280.webp"
-              srcset="/assets/${project.id}-600.webp 600w, /assets/${project.id}-1280.webp 1280w"
-              sizes="(min-width: 1080px) 560px, 90vw" width="1280" height="800"
+              srcset="/assets/${project.id}-600.webp 600w, /assets/${project.id}-1280.webp 1280w${large}"
+              sizes="${sizes}" width="1280" height="800"
               alt="${esc(`${project.name} ${t.work.desktop}`)}"${lazy} decoding="async" />
           </div>
           <div class="phone">
@@ -122,8 +133,9 @@ function projectArticle(project, lang, index) {
   const t = TEXT[lang];
   const p = t.projects[project.id];
   const link = (href, text) => ext(href, text, ` aria-label="${esc(`${text}: ${project.name}`)}"`);
-  const links = [project.url && link(project.url, t.work.open), project.code && link(project.code, t.work.code)].filter(Boolean);
-  return `      <article class="room" id="${project.id}" aria-labelledby="${project.id}-title">
+  const open = project.domain ? ext(project.url, project.domain) : link(project.url, t.work.open);
+  const links = [open, project.code && link(project.code, t.work.code)].filter(Boolean);
+  return `      <article class="room${project.featured ? ' room-featured' : ''}" id="${project.id}" aria-labelledby="${project.id}-title">
         <div class="container room-inner">
         <div class="room-text">
           <p class="kicker">${p.kicker}</p>
@@ -163,8 +175,10 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
   <main id="main">
     <section class="hero container" id="top">
       <p class="kicker" lang="en">${ROLE}</p>
-      <h1>${esc(t.hero.title)}</h1>
-      <p class="lead">${esc(t.hero.lead)}</p>
+      <h1>${NAME}</h1>
+      <p class="statement">${esc(t.hero.tagline)}</p>
+      <p class="lead">${esc(t.hero.studio)}<br />${esc(t.hero.offer)}</p>
+      ${ext(SOCIAL.instagram, `<img src="/assets/brand/200ok-logo-light.svg" width="126" height="22" alt="${esc(t.hero.brand)}" />`, ' class="studio"')}
     </section>
 
     <section id="work" aria-labelledby="work-title">
@@ -230,6 +244,7 @@ ${head({ lang, page: 'links', title: l.title, description: l.description, preloa
     <header class="links-header">
       <h1>${NAME}</h1>
       <p lang="en">${ROLE}</p>
+      <p>${esc(t.hero.studio)}</p>
     </header>
 
     <nav aria-label="${l.main}">
@@ -242,7 +257,7 @@ ${cvs.map(([code, label]) => `        <li><a href="${CV[code]}" download hreflan
     <section aria-labelledby="projects-title">
       <h2 id="projects-title">${l.projects}</h2>
       <ul class="links-list">
-${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, t.projects[p.id].kicker))}</li>`).join('\n')}
+${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, p.domain ?? t.projects[p.id].kicker))}</li>`).join('\n')}
       </ul>
     </section>
 

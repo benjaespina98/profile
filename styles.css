@@ -164,8 +164,9 @@ p { text-wrap: pretty; }
 
 /* ---- Hero: type only ---- */
 .hero { padding-block: clamp(3.5rem, 10vw, 7rem); }
-.hero h1 { max-width: 20ch; }
-.lead { max-width: 34rem; margin-top: 1.25rem; font-size: 1rem; }
+.hero .statement { margin-top: 0.5rem; font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
+.lead { max-width: 38rem; margin-top: 1.25rem; font-size: 1rem; }
+.studio { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; }
 
 .kicker, .label {
   color: var(--muted);
@@ -203,6 +204,24 @@ p { text-wrap: pretty; }
 
 .room .link-row { margin-top: 0.5rem; }
 
+/* The featured project stacks: text in two columns, then the screenshots at full width */
+.room-featured .room-inner { grid-template-columns: minmax(0, 1fr); }
+.room-featured h3 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
+
+@media (min-width: 800px) {
+  .room-featured .room-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    column-gap: 3.5rem;
+  }
+  .room-featured .room-text > * { grid-column: 2; }
+  .room-featured .room-text > .kicker { grid-column: 1; }
+  .room-featured .room-text > h3 { grid-column: 1; grid-row: 2 / span 3; }
+  .room-featured .room-text > h3 + p { grid-row: 2; max-width: none; margin-top: 0; }
+  .room-featured .room-text > .stack { grid-row: 3; }
+  .room-featured .room-text > .link-row { grid-row: 4; }
+}
+
 /* Both frames keep the proportions of the screen they show: 16:10 and 390 x 844. */
 .shots { display: flex; align-items: flex-end; }
 
@@ -216,7 +235,8 @@ p { text-wrap: pretty; }
 }
 
 .browser img { width: 100%; }
-.browser-bar { display: flex; gap: 5px; padding: 8px 10px; }
+.browser-bar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; }
+.browser-bar span { margin-left: 8px; color: #b4b8c2; font-size: 0.75rem; line-height: 1; }
 .browser-bar i { width: 7px; height: 7px; border-radius: 50%; background: #4a4e59; }
 
 .phone {
