@@ -23,11 +23,11 @@ export const TECH = [
   'PostgreSQL', 'MongoDB', 'Supabase', 'Vercel', 'Playwright',
 ];
 
-// Order is the order on the page. Screenshots in /assets: {id}-600.webp, {id}-1280.webp and {id}-phone.webp.
-// `domain`: own domain, shown as the link. `featured`: wider layout, which also needs {id}-1920.webp.
+// Order is the order on the page. `domain`: own domain, shown as the link.
+// Screenshots in /assets/shots, AVIF and WebP: {id}-desktop (8:5), {id}-phone (main screen) and {id}-detail (a second one).
 export const PROJECTS = [
   {
-    id: 'dollartracker', name: 'DollarTracker', stack: 'React · TypeScript · Vite', featured: true,
+    id: 'dollartracker', name: 'DollarTracker', stack: 'React · TypeScript · Vite',
     url: 'https://dollartracker.com.ar/', domain: 'dollartracker.com.ar', code: 'https://github.com/benjaespina98/dollartracker',
   },
   {
@@ -72,6 +72,11 @@ export const TEXT = {
       rows: [
         ['Desarrollador Full Stack', 'Playa y Sol S.A.S.', '2026 - Actualidad'],
         ['Analista Funcional Técnico', 'URG Urgencias, Grupo OSDE', 'Dic 2023 - Mar 2025'],
+      ],
+    },
+    education: {
+      title: 'Formación',
+      rows: [
         ['Ingeniería en Sistemas de Información', 'Universidad Tecnológica Nacional', 'En curso'],
         ['Licenciatura en Seguridad Informática', 'Universidad Tecnológica Nacional', 'En curso'],
       ],
@@ -131,6 +136,11 @@ export const TEXT = {
       rows: [
         ['Full Stack Developer', 'Playa y Sol S.A.S.', '2026 - Present'],
         ['Technical Functional Analyst', 'URG Urgencias, Grupo OSDE', 'Dec 2023 - Mar 2025'],
+      ],
+    },
+    education: {
+      title: 'Education',
+      rows: [
         ['Information Systems Engineering', 'Universidad Tecnológica Nacional', 'In progress'],
         ['B.Sc. in Information Security', 'Universidad Tecnológica Nacional', 'In progress'],
       ],

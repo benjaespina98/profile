@@ -3,7 +3,7 @@
 Last update: 2026-12-29.
 
 ## Design
-Light, quiet palette with one tinted band per project. Source Serif 4 for headings, Inter for text. Hero with the name as the title, a tagline and a one-line description that match the 200 OK Instagram bio. Dark footer with the 200ok.dev logo. DollarTracker goes first with a wider layout and its own domain (`featured` and `domain` in `src/content.mjs`). Each project shows a browser frame (16:10) and a phone frame (390 x 844) with real screenshots of the public apps; below 600 px only the phone. No photo and no animations.
+One continuous near-white background with petrol blue details. Source Serif 4 for headings, Inter for text. The name spans the column, followed by a tagline and a one-line description that match the 200 OK Instagram bio. The three projects share one layout: text row, then a desktop frame (8:5) and a phone frame of equal height; below 600 px only the phone, with the main screen. DollarTracker goes first and links to its own domain. The 200ok.dev logo is a CSS watermark in each project and in the footer, always on free space. No photo and no animations.
 
 ## Positioning
 The page presents Benjamin Espina. 200 OK (signature 200ok.dev) is the studio and appears only as the signature in the footer. No "we", no invented team, clients or results.
@@ -12,7 +12,7 @@ The page presents Benjamin Espina. 200 OK (signature 200ok.dev) is the studio an
 Sober and impersonal. No long dashes. "Benjamin" without accent. Each project text is one short, descriptive sentence and only names what is live: DollarTracker's markets, gold and crypto sections are switched off. "200ok.dev" and its logo link to Instagram; it is never presented as a web domain. No invented figures. `npm run validate` checks the dash, name and link rules.
 
 ## Screenshots
-`assets/{id}-600.webp`, `{id}-1280.webp` (desktop) and `{id}-phone.webp`; the featured project adds `{id}-1920.webp`. DollarTracker: taken from production on 2026-12-29. dividimos? shows made-up people and amounts. Rincones shows the sommelier and the recommendations.
+`assets/shots/{id}-desktop`, `{id}-phone` (main screen) and `{id}-detail` (second screen), in AVIF and WebP, exported from 3x captures. DollarTracker and dividimos?: production, 2026-12-29, with made-up people and amounts. Rincones: branch `claude/sommelier-stock-y-busqueda-206e21`, not in production yet, with made-up wines and sample texts. Publish these after that version.
 
 ## Pending
 1. Résumés: `cv/` holds the current Full Stack PDFs, without photo. They still say `dollartracker.vercel.app` and "mercados": update them from their source.
