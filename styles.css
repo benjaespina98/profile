@@ -166,7 +166,6 @@ p { text-wrap: pretty; }
 .hero { padding-block: clamp(3.5rem, 10vw, 7rem); }
 .hero .statement { margin-top: 0.5rem; font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
 .lead { max-width: 38rem; margin-top: 1.25rem; font-size: 1rem; }
-.studio { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; }
 
 .kicker, .label {
   color: var(--muted);
@@ -305,22 +304,28 @@ p { text-wrap: pretty; }
   .row .when { text-align: left; }
 }
 
-/* ---- Footer ---- */
+/* ---- Footer: dark, so the brand logo keeps its original colours ---- */
 .site-footer {
-  border-top: 1px solid var(--line);
+  background: #0b0f14;
+  color: #b4b8c2;
   font-size: 0.8125rem;
 }
+
+.site-footer a { color: #fff; }
+.site-footer :focus-visible { outline-color: #fff; }
 
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: 2rem;
-  padding-block: 1rem;
+  gap: 0.5rem 2rem;
+  padding-block: 2.25rem;
 }
 
-.site-footer p a, .links-footer a { display: inline-block; padding-block: 0.7rem; }
+.signature, .footer-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; }
+.footer-meta { column-gap: 1.5rem; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---- Toast ---- */
 .toast {

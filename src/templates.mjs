@@ -1,7 +1,7 @@
 // HTML templates. Pure functions of (language) so the output is reproducible and committed.
 import { CV, EMAIL, LANGS, NAME, PROJECTS, ROLE, SITE, SOCIAL, TECH, TEXT } from './content.mjs';
 
-const OG_VERSION = 10;
+const OG_VERSION = 11;
 
 /** @param {unknown} value */
 const esc = value =>
@@ -11,8 +11,17 @@ const esc = value =>
 const ext = (href, label, attrs = '') =>
   `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"${attrs}>${label}</a>`;
 
-/** Footer line with the brand name linking to its Instagram. */
-const brandLine = lang => TEXT[lang].footer.brand.replace('200ok.dev', ext(SOCIAL.instagram, '200ok.dev'));
+/** Dark footer: the brand signature links to its Instagram. */
+const footer = (lang, extra = '') => {
+  const t = TEXT[lang].footer;
+  const logo = `<img src="/assets/brand/200ok-logo.svg" width="137" height="24" alt="${esc(t.logo)}" />`;
+  return `<footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="signature">${t.brand} ${ext(SOCIAL.instagram, logo)}</p>
+      <p class="footer-meta">© 2026 ${NAME}${extra}</p>
+    </div>
+  </footer>`;
+};
 
 const path = (lang, page) => (page === 'links' ? `/${lang}/links` : `/${lang}`);
 const other = lang => (lang === 'es' ? 'en' : 'es');
@@ -177,8 +186,7 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
       <p class="kicker" lang="en">${ROLE}</p>
       <h1>${NAME}</h1>
       <p class="statement">${esc(t.hero.tagline)}</p>
-      <p class="lead">${esc(t.hero.studio)}<br />${esc(t.hero.offer)}</p>
-      ${ext(SOCIAL.instagram, `<img src="/assets/brand/200ok-logo-light.svg" width="126" height="22" alt="${esc(t.hero.brand)}" />`, ' class="studio"')}
+      <p class="lead">${esc(t.hero.lead)}</p>
     </section>
 
     <section id="work" aria-labelledby="work-title">
@@ -207,12 +215,7 @@ ${t.experience.rows.map(([role, org, when]) => `        <li class="row"><strong>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 ${NAME} · ${brandLine(lang)}</p>
-      <p class="link-row"><a href="${path(lang, 'links')}">${t.footer.links}</a></p>
-    </div>
-  </footer>
+  ${footer(lang, ` <a href="${path(lang, 'links')}">${t.footer.links}</a>`)}
 
   <script type="module" src="/js/main.js"></script>
 ${analytics}
@@ -244,7 +247,6 @@ ${head({ lang, page: 'links', title: l.title, description: l.description, preloa
     <header class="links-header">
       <h1>${NAME}</h1>
       <p lang="en">${ROLE}</p>
-      <p>${esc(t.hero.studio)}</p>
     </header>
 
     <nav aria-label="${l.main}">
@@ -271,11 +273,9 @@ ${PROJECTS.filter(p => p.url).map(p => `        <li>${ext(p.url, item(p.name, p.
         <li>${ext(SOCIAL.instagram, item('Instagram', '@200ok.dev'))}</li>
       </ul>
     </section>
-
-    <footer class="links-footer">
-      <p>${brandLine(lang)}</p>
-    </footer>
   </main>
+
+  ${footer(lang)}
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="/js/links.js"></script>

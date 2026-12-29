@@ -41,32 +41,30 @@ export const TEXT = {
   es: {
     locale: 'es_AR',
     title: `${NAME} | ${ROLE}`,
-    description: 'Benjamin Espina, al frente de 200 OK, estudio de desarrollo de software. Proyectos a medida, experiencia y CV.',
-    ogAlt: `${NAME}, al frente de 200 OK, estudio de desarrollo de software.`,
+    description: 'Desarrollo web, apps y sistemas a medida. Software simple para problemas reales.',
+    ogAlt: `${NAME}. Software simple para problemas reales.`,
     skip: 'Saltar al contenido',
     toTop: `${NAME}, volver arriba`,
     mainNav: 'Principal',
     language: 'Idioma',
     nav: { work: 'Proyectos', experience: 'Experiencia', contact: 'Contacto' },
     hero: {
-      tagline: 'Software claro para procesos reales.',
-      studio: 'Al frente de 200 OK, estudio de desarrollo de software.',
-      offer: 'Disponible para sumarse a un equipo o desarrollar un proyecto a medida.',
-      brand: '200 OK en Instagram, @200ok.dev',
+      tagline: 'Software simple para problemas reales.',
+      lead: 'Desarrollo web, apps y sistemas a medida, desde el análisis hasta la puesta en producción.',
     },
     work: { title: 'Proyectos', open: 'Ver aplicación', code: 'Código', desktop: 'en computadora', phone: 'en el celular' },
     projects: {
       rincones: {
         kicker: 'Bodega personal',
-        text: 'Para saber qué vinos hay en casa y cuál abrir: guarda cada botella a partir de una foto de la etiqueta y recomienda con un sommelier de IA.',
+        text: 'Aplicación web para gestionar una colección de vinos, con carga de etiquetas a partir de una foto.',
       },
       dollartracker: {
         kicker: 'Economía argentina',
-        text: 'Para saber a cuánto está el dólar y cuánto cambió el valor de la plata: cotizaciones, conversor, inflación con calculadora, UVA y riesgo país en una sola pantalla, sin registro.',
+        text: 'Cotizaciones del dólar, conversor, inflación con calculadora, UVA y riesgo país, con histórico y uso sin conexión.',
       },
       dividimos: {
         kicker: 'Gastos compartidos',
-        text: 'Para cerrar las cuentas de un grupo: calcula quién le paga a quién con la menor cantidad de transferencias y envía el detalle por WhatsApp, sin registro.',
+        text: 'División de gastos grupales y envío del detalle por WhatsApp, sin registro.',
       },
     },
     experience: {
@@ -80,7 +78,7 @@ export const TEXT = {
     },
     contact: {
       title: 'Contacto',
-      lead: '¿Buscás sumar a alguien a tu equipo o necesitás un desarrollo? Hablemos.',
+      lead: 'Hablemos de tu proyecto.',
       subject: 'Contacto desde el portfolio',
       copy: 'Copiar email',
       copied: 'Email copiado',
@@ -88,7 +86,7 @@ export const TEXT = {
       cvEs: 'CV en español (PDF)',
       cvEn: 'CV en inglés (PDF)',
     },
-    footer: { brand: '200ok.dev, estudio de desarrollo de software', links: 'Enlaces' },
+    footer: { brand: 'Productos publicados bajo', logo: '200ok.dev en Instagram', links: 'Enlaces' },
     links: {
       title: `${NAME} | Enlaces`,
       description: 'Portfolio, CV, proyectos y contacto.',
@@ -102,32 +100,30 @@ export const TEXT = {
   en: {
     locale: 'en_US',
     title: `${NAME} | ${ROLE}`,
-    description: 'Benjamin Espina, the developer behind 200 OK, a software development studio. Custom projects, experience and CV.',
-    ogAlt: `${NAME}, the developer behind 200 OK, a software development studio.`,
+    description: 'Web development, apps and custom systems. Simple software for real problems.',
+    ogAlt: `${NAME}. Simple software for real problems.`,
     skip: 'Skip to content',
     toTop: `${NAME}, back to top`,
     mainNav: 'Main',
     language: 'Language',
     nav: { work: 'Projects', experience: 'Experience', contact: 'Contact' },
     hero: {
-      tagline: 'Clear software for real processes.',
-      studio: 'The developer behind 200 OK, a software development studio.',
-      offer: 'Available to join a team or to build a custom project.',
-      brand: '200 OK on Instagram, @200ok.dev',
+      tagline: 'Simple software for real problems.',
+      lead: 'Web development, apps and custom systems, from analysis to production.',
     },
     work: { title: 'Projects', open: 'View app', code: 'Source code', desktop: 'on desktop', phone: 'on a phone' },
     projects: {
       rincones: {
         kicker: 'Personal wine cellar',
-        text: 'For knowing which wines are at home and which one to open: it saves each bottle from a photo of the label and recommends with an AI sommelier.',
+        text: 'Web app to manage a wine collection, with label entry from a photo.',
       },
       dollartracker: {
         kicker: 'Argentine economy',
-        text: 'For knowing the dollar rate in Argentina and what inflation did to your money: rates, converter, inflation calculator, UVA index and country risk on one screen, no sign-up.',
+        text: 'Dollar rates, converter, inflation calculator, UVA index and country risk, with history and offline use.',
       },
       dividimos: {
         kicker: 'Shared expenses',
-        text: 'For settling up a group: it works out who pays whom with the fewest transfers and sends the breakdown over WhatsApp, no sign-up.',
+        text: 'Group expense splitting with the breakdown shared over WhatsApp, no sign-up.',
       },
     },
     experience: {
@@ -141,7 +137,7 @@ export const TEXT = {
     },
     contact: {
       title: 'Contact',
-      lead: 'Hiring for your team or need something built? Let\'s talk.',
+      lead: 'Let\'s talk about your project.',
       subject: 'Contact from your portfolio',
       copy: 'Copy email',
       copied: 'Email copied',
@@ -149,7 +145,7 @@ export const TEXT = {
       cvEs: 'CV in Spanish (PDF)',
       cvEn: 'CV in English (PDF)',
     },
-    footer: { brand: '200ok.dev, a software development studio', links: 'Links' },
+    footer: { brand: 'Products published under', logo: '200ok.dev on Instagram', links: 'Links' },
     links: {
       title: `${NAME} | Links`,
       description: 'Portfolio, CV, projects and contact.',
