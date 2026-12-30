@@ -121,15 +121,15 @@ const analytics = `  <!-- Vercel Web Analytics -->
 
 const set = (name, widths, type) => widths.map(w => `/assets/shots/${name}-${w}.${type} ${w}w`).join(', ');
 
-/** Same frames for every project. Beside the desktop goes a second screen; on a phone, the main one takes its place. */
+/** Same frames for every project. Beside the desktop goes a second screen; on a phone, the main one takes its place. The whole set opens the app. */
 function shots(project, lang) {
   const t = TEXT[lang];
   const desktop = [`${project.id}-desktop`, [1000, 2000]];
   const phone = [`${project.id}-phone`, [320, 640, 960]];
   const detail = [`${project.id}-detail`, [320, 640, 960]];
-  const wide = '(min-width: 1200px) 850px, 70vw';
-  const narrow = '(min-width: 1200px) 240px, (min-width: 600px) 20vw, 284px';
-  return `        <div class="shots">
+  const wide = '(min-width: 1080px) 733px, 70vw';
+  const narrow = '(min-width: 1080px) 212px, (min-width: 600px) 20vw, 244px';
+  return `        <a class="shots" href="${esc(project.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${t.work.open}: ${project.name}`)}">
           <picture class="device desktop">
             <source type="image/avif" srcset="${set(...desktop, 'avif')}" sizes="${wide}" />
             <img src="/assets/shots/${desktop[0]}-1000.webp" srcset="${set(...desktop, 'webp')}" sizes="${wide}"
@@ -142,7 +142,7 @@ function shots(project, lang) {
             <img src="/assets/shots/${detail[0]}-640.webp" srcset="${set(...detail, 'webp')}" sizes="${narrow}"
               width="400" height="866" alt="${esc(`${project.name} ${t.work.phone}`)}" loading="lazy" decoding="async" />
           </picture>
-        </div>`;
+        </a>`;
 }
 
 function projectArticle(project, lang) {

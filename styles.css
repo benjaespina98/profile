@@ -97,7 +97,7 @@ p { text-wrap: pretty; }
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1080px;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -167,7 +167,7 @@ p { text-wrap: pretty; }
 /* ---- Hero: the name spans the column ---- */
 .hero {
   container-type: inline-size;
-  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(4.5rem, 9vw, 8rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.75rem, 7.5vw, 6.5rem);
 }
 
 .kicker { color: var(--petrol); font-size: 1rem; font-weight: 500; }
@@ -202,7 +202,7 @@ p { text-wrap: pretty; }
 }
 
 /* ---- Projects: the same layout for all ---- */
-.project + .project { margin-top: clamp(6rem, 11vw, 9.5rem); }
+.project + .project { margin-top: clamp(5rem, 9.5vw, 8rem); }
 
 .project-text {
   display: grid;
@@ -211,8 +211,8 @@ p { text-wrap: pretty; }
 }
 
 .project-text > * { grid-column: 2; }
-.project-text::before { grid-column: 1; grid-row: 2 / span 2; align-self: end; width: min(100%, 24rem); margin-left: -0.5rem; }
-.project h3 { grid-column: 1; grid-row: 1; font-size: clamp(2.25rem, 4.6vw, 3.5rem); line-height: 1.05; }
+.project-text::before { grid-column: 1; grid-row: 2 / span 2; align-self: end; width: min(100%, 21rem); margin-left: -0.5rem; }
+.project h3 { grid-column: 1; grid-row: 1; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; }
 .project-lead { font-size: 1.0625rem; }
 .stack { margin-top: 0.5rem; color: var(--muted); }
 .link-row { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
@@ -236,6 +236,10 @@ p { text-wrap: pretty; }
   box-shadow: inset 0 0 0 1px #3f4c53, 0 1px 2px rgb(13 37 48 / 0.2), 0 20px 40px -18px rgb(13 37 48 / 0.4);
 }
 
+/* The mockups open the app */
+.device { transition: transform 0.2s ease; }
+@media (hover: hover) { .shots:hover .device { transform: translateY(-4px); } }
+
 .device img { width: 100%; border-radius: 0.75rem; }
 .desktop img { aspect-ratio: 8 / 5; }
 .phone { border-radius: 2.25rem; }
@@ -250,16 +254,14 @@ p { text-wrap: pretty; }
 
 /* On a phone the desktop view would be unreadable: show the phone view alone */
 @media (max-width: 599px) {
-  .shots { display: block; }
+  .shots { display: block; width: min(100%, 260px); margin-inline: auto; }
   .desktop { display: none; }
-  .phone { width: min(100%, 300px); margin-inline: auto; border-radius: 2.5rem; }
-  .phone img { border-radius: 2rem; }
-  .project-text::before { width: min(100%, 300px); margin-inline: auto; }
+  .project-text::before { width: min(100%, 260px); margin-inline: auto; }
 }
 
 /* ---- Experience, education and contact ---- */
 .block { margin-top: clamp(3.5rem, 6vw, 5rem); }
-#experience { margin-top: clamp(6rem, 11vw, 9.5rem); }
+#experience { margin-top: clamp(5rem, 9.5vw, 8rem); }
 .block h2 { margin-bottom: 1rem; font-size: clamp(1.75rem, 3vw, 2.25rem); }
 
 .row {
@@ -275,8 +277,8 @@ p { text-wrap: pretty; }
 .row span { color: var(--muted); }
 .row .when { text-align: right; }
 
-.contact { margin-top: clamp(6rem, 11vw, 9.5rem); }
-.contact h2 { font-size: clamp(2.5rem, 7.2vw, 5.5rem); line-height: 1.08; letter-spacing: -0.025em; margin-left: -0.03em; }
+.contact { margin-top: clamp(5rem, 9.5vw, 8rem); }
+.contact h2 { font-size: clamp(2.25rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -0.025em; margin-left: -0.03em; }
 #services { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; margin-top: 1.25rem; }
 .email a { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.125rem, 2vw, 1.5rem); overflow-wrap: anywhere; }
 
