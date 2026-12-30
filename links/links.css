@@ -71,8 +71,4 @@
 
 .links-list .text-button { padding: 0; }
 
-.links-footer {
-  margin-top: 4rem;
-  font-size: 0.875rem;
-  text-align: center;
-}
+.links-page .site-footer .container { max-width: 30rem; }

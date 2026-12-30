@@ -23,11 +23,12 @@ export const TECH = [
   'PostgreSQL', 'MongoDB', 'Supabase', 'Vercel', 'Playwright',
 ];
 
-// Order is the order on the page. Screenshots in /assets: {id}-600.webp, {id}-1200.webp and {id}-phone.webp.
+// Order is the order on the page. `domain`: own domain, shown as the link.
+// Screenshots in /assets/shots, AVIF and WebP: {id}-desktop (8:5), {id}-phone (main screen) and {id}-detail (a second one).
 export const PROJECTS = [
   {
-    id: 'dollartracker', name: 'Dollar Tracker', stack: 'React · TypeScript · Vite',
-    url: 'https://dollartracker.vercel.app/', code: 'https://github.com/benjaespina98/dollartracker',
+    id: 'dollartracker', name: 'DollarTracker', stack: 'React · TypeScript · Vite',
+    url: 'https://dollartracker.com.ar/', domain: 'dollartracker.com.ar', code: 'https://github.com/benjaespina98/dollartracker',
   },
   {
     id: 'dividimos', name: 'dividimos?', stack: 'Angular · TypeScript',
@@ -40,16 +41,16 @@ export const TEXT = {
   es: {
     locale: 'es_AR',
     title: `${NAME} | ${ROLE}`,
-    description: 'Análisis, diseño y desarrollo de soluciones digitales.',
-    ogAlt: `${NAME}. Software claro para procesos reales.`,
+    description: 'Desarrollo web, apps y sistemas a medida. Software simple para problemas reales.',
+    ogAlt: `${NAME}. Software simple para problemas reales.`,
     skip: 'Saltar al contenido',
     toTop: `${NAME}, volver arriba`,
     mainNav: 'Principal',
     language: 'Idioma',
     nav: { work: 'Proyectos', experience: 'Experiencia', contact: 'Contacto' },
     hero: {
-      title: 'Software claro para procesos reales.',
-      lead: 'Análisis, diseño y desarrollo de soluciones digitales.',
+      tagline: 'Software simple para problemas reales.',
+      lead: 'Desarrollo web, apps y sistemas a medida, desde el análisis hasta la puesta en producción.',
     },
     work: { title: 'Proyectos', open: 'Ver aplicación', code: 'Código', desktop: 'en computadora', phone: 'en el celular' },
     projects: {
@@ -58,8 +59,8 @@ export const TEXT = {
         text: 'Aplicación web para gestionar una colección de vinos, con carga de etiquetas a partir de una foto.',
       },
       dollartracker: {
-        kicker: 'Mercado argentino',
-        text: 'Cotizaciones del dólar, riesgo país y mercados, con histórico y uso sin conexión.',
+        kicker: 'Economía argentina',
+        text: 'Cotizaciones del dólar, conversor, inflación con calculadora, UVA y riesgo país, con histórico y uso sin conexión.',
       },
       dividimos: {
         kicker: 'Gastos compartidos',
@@ -71,6 +72,11 @@ export const TEXT = {
       rows: [
         ['Desarrollador Full Stack', 'Playa y Sol S.A.S.', '2026 - Actualidad'],
         ['Analista Funcional Técnico', 'URG Urgencias, Grupo OSDE', 'Dic 2023 - Mar 2025'],
+      ],
+    },
+    education: {
+      title: 'Formación',
+      rows: [
         ['Ingeniería en Sistemas de Información', 'Universidad Tecnológica Nacional', 'En curso'],
         ['Licenciatura en Seguridad Informática', 'Universidad Tecnológica Nacional', 'En curso'],
       ],
@@ -85,7 +91,7 @@ export const TEXT = {
       cvEs: 'CV en español (PDF)',
       cvEn: 'CV en inglés (PDF)',
     },
-    footer: { brand: 'Productos publicados bajo 200ok.dev', links: 'Enlaces' },
+    footer: { brand: 'Productos publicados bajo', logo: '200ok.dev en Instagram', links: 'Enlaces' },
     links: {
       title: `${NAME} | Enlaces`,
       description: 'Portfolio, CV, proyectos y contacto.',
@@ -99,16 +105,16 @@ export const TEXT = {
   en: {
     locale: 'en_US',
     title: `${NAME} | ${ROLE}`,
-    description: 'Analysis, design and development of digital solutions.',
-    ogAlt: `${NAME}. Clear software for real processes.`,
+    description: 'Web development, apps and custom systems. Simple software for real problems.',
+    ogAlt: `${NAME}. Simple software for real problems.`,
     skip: 'Skip to content',
     toTop: `${NAME}, back to top`,
     mainNav: 'Main',
     language: 'Language',
     nav: { work: 'Projects', experience: 'Experience', contact: 'Contact' },
     hero: {
-      title: 'Clear software for real processes.',
-      lead: 'Analysis, design and development of digital solutions.',
+      tagline: 'Simple software for real problems.',
+      lead: 'Web development, apps and custom systems, from analysis to production.',
     },
     work: { title: 'Projects', open: 'View app', code: 'Source code', desktop: 'on desktop', phone: 'on a phone' },
     projects: {
@@ -117,8 +123,8 @@ export const TEXT = {
         text: 'Web app to manage a wine collection, with label entry from a photo.',
       },
       dollartracker: {
-        kicker: 'Argentine market',
-        text: 'Dollar rates, country risk and market data, with history and offline use.',
+        kicker: 'Argentine economy',
+        text: 'Dollar rates, converter, inflation calculator, UVA index and country risk, with history and offline use.',
       },
       dividimos: {
         kicker: 'Shared expenses',
@@ -130,6 +136,11 @@ export const TEXT = {
       rows: [
         ['Full Stack Developer', 'Playa y Sol S.A.S.', '2026 - Present'],
         ['Technical Functional Analyst', 'URG Urgencias, Grupo OSDE', 'Dec 2023 - Mar 2025'],
+      ],
+    },
+    education: {
+      title: 'Education',
+      rows: [
         ['Information Systems Engineering', 'Universidad Tecnológica Nacional', 'In progress'],
         ['B.Sc. in Information Security', 'Universidad Tecnológica Nacional', 'In progress'],
       ],
@@ -144,7 +155,7 @@ export const TEXT = {
       cvEs: 'CV in Spanish (PDF)',
       cvEn: 'CV in English (PDF)',
     },
-    footer: { brand: 'Products published under 200ok.dev', links: 'Links' },
+    footer: { brand: 'Products published under', logo: '200ok.dev on Instagram', links: 'Links' },
     links: {
       title: `${NAME} | Links`,
       description: 'Portfolio, CV, projects and contact.',
