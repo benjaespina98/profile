@@ -201,7 +201,12 @@ p { text-wrap: pretty; }
   mask: url('assets/brand/200ok-logo-light.svg') center / contain no-repeat;
 }
 
+/* ---- Section titles: one step above the project names ---- */
+.section-title { margin-bottom: 1rem; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.1; }
+
 /* ---- Projects: the same layout for all ---- */
+#work .section-title { margin-bottom: 0; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.section-head + .project { margin-top: clamp(2rem, 3.5vw, 2.75rem); }
 .project + .project { margin-top: clamp(5rem, 9.5vw, 8rem); }
 
 .project-text {
@@ -212,7 +217,7 @@ p { text-wrap: pretty; }
 
 .project-text > * { grid-column: 2; }
 .project-text::before { grid-column: 1; grid-row: 2 / span 2; align-self: end; width: min(100%, 21rem); margin-left: -0.5rem; }
-.project h3 { grid-column: 1; grid-row: 1; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; }
+.project h3 { grid-column: 1; grid-row: 1; font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.15; }
 .project-lead { font-size: 1.0625rem; }
 .stack { margin-top: 0.5rem; color: var(--muted); }
 .link-row { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
@@ -262,7 +267,6 @@ p { text-wrap: pretty; }
 /* ---- Experience, education and contact ---- */
 .block { margin-top: clamp(3.5rem, 6vw, 5rem); }
 #experience { margin-top: clamp(5rem, 9.5vw, 8rem); }
-.block h2 { margin-bottom: 1rem; font-size: clamp(1.75rem, 3vw, 2.25rem); }
 
 .row {
   display: grid;

@@ -194,12 +194,12 @@ ${head({ lang, page: 'home', title: t.title, description: t.description, structu
     </section>
 
     <section id="work" aria-labelledby="work-title">
-      <h2 id="work-title" class="visually-hidden">${t.work.title}</h2>
+      <div class="container section-head"><h2 id="work-title" class="section-title">${t.work.title}</h2></div>
 ${PROJECTS.map(project => projectArticle(project, lang)).join('\n\n')}
     </section>
 
 ${['experience', 'education'].map(id => `    <section id="${id}" class="container block" aria-labelledby="${id}-title">
-      <h2 id="${id}-title">${t[id].title}</h2>
+      <h2 id="${id}-title" class="section-title">${t[id].title}</h2>
       <ul>
 ${t[id].rows.map(([role, org, when]) => `        <li class="row"><strong>${role}</strong><span>${org}</span><span class="when">${when}</span></li>`).join('\n')}
       </ul>
